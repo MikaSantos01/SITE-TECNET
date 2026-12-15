@@ -502,6 +502,100 @@ svg { display: block; }
 }
 .product__link:hover { gap: 14px; color: var(--color-accent); }
 
+/* ---------- Suporte técnico (SLAs) ---------- */
+.sla {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.sla__card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-white);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.sla__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+/* Prioridade máxima em destaque */
+.sla__card[data-level="5"] {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(56, 182, 255, 0.25), transparent 55%),
+    var(--color-primary-darker);
+  border-color: transparent;
+  color: var(--color-white);
+}
+.sla__card[data-level="5"] .sla__text { color: rgba(255, 255, 255, 0.7); }
+.sla__card[data-level="5"] .sla__priority { color: var(--color-accent); }
+.sla__card[data-level="5"] .sla__bar { background: rgba(255, 255, 255, 0.12); }
+
+.sla__top {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sla__priority {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.sla__dots { display: flex; gap: 4px; }
+.sla__dots i {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+}
+.sla__card[data-level="5"] .sla__dots i { background: rgba(255, 255, 255, 0.15); }
+.sla__card[data-level="5"] .sla__dots i,
+.sla__card[data-level="4"] .sla__dots i:nth-child(-n + 4),
+.sla__card[data-level="3"] .sla__dots i:nth-child(-n + 3),
+.sla__card[data-level="2"] .sla__dots i:nth-child(-n + 2),
+.sla__card[data-level="1"] .sla__dots i:nth-child(1) { background: var(--gradient-brand); }
+
+.sla__time {
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.sla__time small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-right: 2px;
+  opacity: 0.7;
+}
+.sla__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.sla__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--gradient-brand);
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+.sla.is-visible .sla__bar span { width: var(--fill); }
+.sla__text { font-size: 0.9rem; color: var(--color-text-muted); }
+.sla__note {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
 /* ---------- Parceiros ---------- */
 .partners {
   padding: 56px 0;
@@ -688,6 +782,7 @@ svg { display: block; }
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   .partners__list { max-width: 560px; margin: 0 auto; }
+  .sla { grid-template-columns: repeat(2, 1fr); }
   .diff-card { flex-basis: clamp(280px, 44vw, 420px); }
   .areas__panels { min-height: 480px; }
   .area-panel__body { padding: 36px; }
@@ -729,6 +824,7 @@ svg { display: block; }
   .section__header--split { flex-direction: row; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
   .section__header--split > .btn { flex-shrink: 0; }
   .section__header--split > .filters { flex-shrink: 0; flex-wrap: nowrap; }
+  .sla { grid-template-columns: repeat(3, 1fr); }
 
   .areas { grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
   .areas__tabs { flex-direction: column; overflow: visible; margin: 0; padding: 0; gap: 12px; }
@@ -739,4 +835,9 @@ svg { display: block; }
   .diff-card { flex-basis: clamp(300px, 30vw, 420px); }
   .carousel__track { --edge: max(32px, calc((100vw - var(--container)) / 2 + 32px)); }
   .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+/* ---------- Telas largas ---------- */
+@media (min-width: 1200px) {
+  .sla { grid-template-columns: repeat(5, 1fr); }
 }
