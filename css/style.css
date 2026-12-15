@@ -132,7 +132,22 @@ svg { display: block; }
   align-items: center;
   justify-content: space-between;
 }
-.header__logo img { width: 68px; height: 68px; object-fit: contain; }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand__mark { width: 40px; height: 40px; transition: transform var(--transition); }
+.brand:hover .brand__mark { transform: rotate(-8deg) scale(1.05); }
+.brand__name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-primary);
+}
+.brand__accent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand--light .brand__name { color: var(--color-white); }
 
 /* Hambúrguer */
 .menu-toggle {
@@ -317,8 +332,6 @@ svg { display: block; }
 }
 .partner:hover { color: var(--color-primary); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
 .partner--microsoft { font-weight: 500; }
-.partner--lenovo { letter-spacing: 0.04em; }
-.partner--hp { font-style: italic; }
 
 /* ---------- Sobre ---------- */
 .about { display: grid; gap: 48px; align-items: center; }
@@ -360,7 +373,7 @@ svg { display: block; }
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .footer__grid { display: grid; gap: 40px; padding-bottom: 48px; }
-.footer__brand img { width: 88px; height: 88px; border-radius: 12px; margin-bottom: 16px; }
+.footer__brand .brand { margin-bottom: 16px; }
 .footer__brand p { font-size: 0.9rem; }
 .footer__title {
   font-size: 0.8rem;
@@ -414,7 +427,7 @@ svg { display: block; }
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .partners__list { grid-template-columns: repeat(4, 1fr); }
+  .partners__list { max-width: 560px; margin: 0 auto; }
   .features { grid-template-columns: repeat(3, 1fr); }
   .feature { flex-direction: column; text-align: center; }
   .footer__grid { grid-template-columns: repeat(2, 1fr); }

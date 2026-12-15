@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TECNET | Revenda oficial Adobe, Microsoft, Lenovo e HP</title>
-  <meta name="description" content="TECNET – Tecnet Corporation do Brasil. Desde 2014, revenda oficial Adobe, Microsoft, Lenovo e HP. Licenças de software e hardware corporativo para empresas, governo e educação em PE e SP.">
+  <title>TECNET | Revenda oficial Adobe e Microsoft</title>
+  <meta name="description" content="TECNET – Tecnet Corporation do Brasil. Desde 2014, revenda oficial Adobe e Microsoft. Licenças de software e hardware corporativo para empresas, governo e setor educacional em PE e SP.">
   <link rel="canonical" href="https://tecnetbr.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TECNET">
-  <meta property="og:title" content="TECNET | Revenda oficial Adobe, Microsoft, Lenovo e HP">
+  <meta property="og:title" content="TECNET | Revenda oficial Adobe e Microsoft">
   <meta property="og:description" content="Licenças de software e hardware corporativo para empresas, governo e instituições de ensino. Desde 2014.">
   <meta property="og:url" content="https://tecnetbr.com/">
-  <meta property="og:image" content="https://tecnetbr.com/img/logo-tecnet.jpg">
+  <!-- og:image: [PREENCHER] imagem PNG ou JPG de 1200x630 para compartilhamento em redes sociais -->
 
-  <link rel="icon" href="img/logo-tecnet.jpg" type="image/jpeg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,8 +28,9 @@
   <!-- ===== Header ===== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="header__logo" aria-label="TECNET – voltar ao início">
-        <img src="img/logo-tecnet.jpg" alt="Logo TECNET – desde 2014" width="64" height="64">
+      <a href="#inicio" class="brand" aria-label="TECNET – voltar ao início">
+        <img class="brand__mark" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="brand__name">TEC<span class="brand__accent">NET</span></span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -59,8 +60,8 @@
         <div class="container hero__inner">
           <div class="hero__content reveal">
             <span class="eyebrow eyebrow--light">Desde 2014</span>
-            <h1 class="hero__title">Tecnologia <span class="text-gradient">original</span> para sua empresa, órgão público ou escola.</h1>
-            <p class="hero__subtitle">Revenda oficial Adobe, Microsoft, Lenovo e HP.</p>
+            <h1 class="hero__title">Tecnologia <span class="text-gradient">original</span> para sua empresa, órgão público ou instituição educacional.</h1>
+            <p class="hero__subtitle">Revenda oficial Adobe e Microsoft.</p>
             <div class="hero__actions">
               <a href="#contato" class="btn btn--gradient js-whatsapp" target="_blank" rel="noopener">
                 Solicite uma cotação
@@ -95,7 +96,7 @@
               <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
             </div>
             <h3 class="card__title">Hardware Corporativo</h3>
-            <p class="card__text">Notebooks, desktops e equipamentos Lenovo e HP para o dia a dia da sua equipe.</p>
+            <p class="card__text">Notebooks, desktops e equipamentos corporativos para o dia a dia da sua equipe.</p>
           </article>
 
           <article class="card reveal">
@@ -110,8 +111,8 @@
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>
             </div>
-            <h3 class="card__title">Educação</h3>
-            <p class="card__text">Licenças e equipamentos para escolas, faculdades e instituições de ensino.</p>
+            <h3 class="card__title">Educacional</h3>
+            <p class="card__text">Licenças e equipamentos para instituições do setor educacional.</p>
           </article>
         </div>
       </div>
@@ -125,8 +126,6 @@
           <!-- Substituir por logos oficiais quando disponíveis: [PREENCHER] -->
           <li class="partner partner--adobe">Adobe</li>
           <li class="partner partner--microsoft">Microsoft</li>
-          <li class="partner partner--lenovo">Lenovo</li>
-          <li class="partner partner--hp">HP</li>
         </ul>
       </div>
     </section>
@@ -145,7 +144,7 @@
           <p class="about__text">
             A Tecnet Corporation do Brasil atua desde 2014 levando tecnologia original a empresas,
             órgãos públicos e instituições de ensino. Com atuação em Pernambuco e São Paulo, somos
-            revenda oficial Adobe, Microsoft, Lenovo e HP.
+            revenda oficial Adobe e Microsoft.
           </p>
 
           <ul class="features">
@@ -189,8 +188,11 @@
   <footer class="footer" id="contato">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="img/logo-tecnet.jpg" alt="Logo TECNET" width="88" height="88" loading="lazy">
-        <p>Tecnet Corporation do Brasil<br>Revenda oficial Adobe, Microsoft, Lenovo e HP.</p>
+        <a href="#inicio" class="brand brand--light" aria-label="TECNET – voltar ao início">
+          <img class="brand__mark" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__name">TEC<span class="brand__accent">NET</span></span>
+        </a>
+        <p>Tecnet Corporation do Brasil<br>Revenda oficial Adobe e Microsoft.</p>
       </div>
 
       <div class="footer__col">
