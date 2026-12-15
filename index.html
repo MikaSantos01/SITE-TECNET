@@ -41,6 +41,7 @@
         <ul class="nav__list">
           <li><a href="#inicio" class="nav__link">Início</a></li>
           <li><a href="#solucoes" class="nav__link">Soluções</a></li>
+          <li><a href="#portfolio" class="nav__link">Portfólio</a></li>
           <li><a href="#parceiros" class="nav__link">Parceiros</a></li>
           <li><a href="#sobre" class="nav__link">Sobre</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
@@ -151,6 +152,128 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Portfólio ===== -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <header class="section__header section__header--split reveal">
+          <div>
+            <span class="eyebrow eyebrow--light">Portfólio</span>
+            <h2 class="section__title">O que você encontra <span class="text-gradient">na TECNET</span></h2>
+            <p class="section__lead">Softwares originais e equipamentos corporativos para cada etapa do trabalho da sua equipe.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar portfólio">
+            <button class="filter is-active" data-filter="todos" aria-pressed="true">Todos <span class="filter__count"></span></button>
+            <button class="filter" data-filter="adobe" aria-pressed="false">Adobe <span class="filter__count"></span></button>
+            <button class="filter" data-filter="microsoft" aria-pressed="false">Microsoft <span class="filter__count"></span></button>
+            <button class="filter" data-filter="hardware" aria-pressed="false">Hardware <span class="filter__count"></span></button>
+          </div>
+        </header>
+
+        <!-- Revisar a lista de produtos com a equipe comercial: [PREENCHER] -->
+        <ul class="products reveal" id="products">
+          <li class="product" data-category="adobe">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="13.5" cy="17.5" r="2.5"/><path d="M19 3l-8 18"/></svg>
+            </span>
+            <span class="product__tag">Adobe</span>
+            <h3 class="product__title">Adobe Creative Cloud</h3>
+            <p class="product__text">Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="adobe">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            </span>
+            <span class="product__tag">Adobe</span>
+            <h3 class="product__title">Adobe Acrobat Pro</h3>
+            <p class="product__text">Crie, edite, converta, assine e proteja documentos PDF.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="adobe">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 17c3-1 4-6 7-6s2 5 5 5 3-3 6-4"/><path d="M3 21h18"/></svg>
+            </span>
+            <span class="product__tag">Adobe</span>
+            <h3 class="product__title">Adobe Acrobat Sign</h3>
+            <p class="product__text">Assinatura eletrônica de documentos, com acompanhamento de cada etapa.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="microsoft">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 01-.6-7.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/></svg>
+            </span>
+            <span class="product__tag">Microsoft</span>
+            <h3 class="product__title">Microsoft 365</h3>
+            <p class="product__text">Word, Excel, PowerPoint, Outlook e Teams, com e-mail corporativo e arquivos na nuvem.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="microsoft">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+            </span>
+            <span class="product__tag">Microsoft</span>
+            <h3 class="product__title">Windows 11 Pro</h3>
+            <p class="product__text">Sistema operacional para as estações de trabalho da sua empresa.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="microsoft">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg>
+            </span>
+            <span class="product__tag">Microsoft</span>
+            <h3 class="product__title">Windows Server</h3>
+            <p class="product__text">Licenças de servidor e de acesso (CAL) para a sua infraestrutura.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="microsoft">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+            </span>
+            <span class="product__tag">Microsoft</span>
+            <h3 class="product__title">SQL Server</h3>
+            <p class="product__text">Banco de dados para os sistemas e aplicações da sua organização.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="hardware">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+            </span>
+            <span class="product__tag">Hardware</span>
+            <h3 class="product__title">Notebooks corporativos</h3>
+            <p class="product__text">Para quem trabalha no escritório, em casa ou em campo.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="hardware">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="product__tag">Hardware</span>
+            <h3 class="product__title">Desktops e workstations</h3>
+            <p class="product__text">Do uso administrativo a tarefas que pedem mais desempenho.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="product" data-category="hardware">
+            <span class="product__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="13" width="13" height="7" rx="1.5"/><path d="M5 16h.01M8 16h.01M11 16h.01"/><rect x="17" y="10" width="5" height="10" rx="2.5"/><path d="M19.5 10V7a3 3 0 00-3-3H12"/></svg>
+            </span>
+            <span class="product__tag">Hardware</span>
+            <h3 class="product__title">Monitores e periféricos</h3>
+            <p class="product__text">Monitores, teclados, mouses e acessórios para completar cada posto de trabalho.</p>
+            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
       </div>
     </section>
 

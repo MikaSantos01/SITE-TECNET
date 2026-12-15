@@ -84,7 +84,59 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroWave();
   initAreaTabs();
   initCarousel();
+  initPortfolio();
 });
+
+/* =========================================================
+   Portfólio – filtros e luz que segue o mouse
+   ========================================================= */
+function initPortfolio() {
+  const products = [...document.querySelectorAll(".product")];
+  const filters = [...document.querySelectorAll(".filter")];
+  if (!products.length) return;
+
+  // Contagem de itens em cada filtro
+  filters.forEach((btn) => {
+    const cat = btn.dataset.filter;
+    const n = cat === "todos" ? products.length : products.filter((p) => p.dataset.category === cat).length;
+    btn.querySelector(".filter__count").textContent = n;
+  });
+
+  const apply = (cat) => {
+    let i = 0;
+    products.forEach((p) => {
+      const show = cat === "todos" || p.dataset.category === cat;
+      p.classList.toggle("is-hidden", !show);
+      if (show) {
+        // Reinicia a animação de entrada, em sequência
+        p.style.setProperty("--i", i++);
+        p.style.animation = "none";
+        void p.offsetWidth;
+        p.style.animation = "";
+      }
+    });
+  };
+
+  filters.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filters.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      apply(btn.dataset.filter);
+    });
+  });
+
+  products.forEach((p, i) => {
+    p.style.setProperty("--i", i);
+    p.addEventListener("pointermove", (e) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      p.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+}
 
 /* =========================================================
    Soluções – abas com imagem
