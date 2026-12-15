@@ -80,4 +80,219 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Ano atual no rodapé ---------- */
   document.getElementById("ano").textContent = new Date().getFullYear();
+
+  initHeroWave();
 });
+
+/* =========================================================
+   Hero – malha de pontos em onda que reage ao mouse
+   Mistura dois tons: índigo (cor principal) e azul-claro.
+   ========================================================= */
+function initHeroWave() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas || !canvas.getContext) return;
+
+  const card = canvas.parentElement;
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const TONE_A = "111, 115, 232"; // índigo claro (derivado de #3e4095)
+  const TONE_B = "56, 182, 255";  // azul-claro
+
+  const COLS = 64;
+  const ROWS = 34;
+  const X_RANGE = 3.2;            // largura da malha no "mundo"
+  const Z_NEAR = 1;
+  const Z_FAR = 6.5;
+  const CAM_Y = 1;
+  const MOUSE_RADIUS = 150;       // px
+
+  let w = 0, h = 0, focal = 0, originX = 0, horizon = 0, vScale = 0;
+  let gradient;
+  let time = 0;
+  let running = false;
+  let rafId = null;
+
+  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, strength: 0, target: 0 };
+  const sx = new Float32Array(COLS * ROWS);
+  const sy = new Float32Array(COLS * ROWS);
+  const glow = new Float32Array(COLS * ROWS);
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = card.clientWidth;
+    h = card.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const mobile = w < 760;
+    focal = Math.max(w, 700) * 0.5;
+    originX = mobile ? w * 0.5 : w * 0.64;
+    horizon = mobile ? h * 0.5 : h * 0.4;
+    vScale = (h - horizon) * 0.95;
+
+    gradient = ctx.createLinearGradient(w * 0.25, 0, w, h);
+    gradient.addColorStop(0, `rgb(${TONE_A})`);
+    gradient.addColorStop(0.55, `rgb(${TONE_A})`);
+    gradient.addColorStop(1, `rgb(${TONE_B})`);
+  }
+
+  function waveHeight(x, z, t) {
+    return 0.26 * Math.sin(x * 1.1 + t * 0.6) * Math.cos(z * 0.8 - t * 0.45)
+         + 0.12 * Math.sin((x + z) * 0.9 + t * 0.4);
+  }
+
+  function computePoints() {
+    const strength = mouse.strength;
+    const r2 = 2 * MOUSE_RADIUS * MOUSE_RADIUS;
+
+    for (let r = 0; r < ROWS; r++) {
+      const z = Z_NEAR + (r / (ROWS - 1)) * (Z_FAR - Z_NEAR);
+      const persp = 1 / z;
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        const x = -X_RANGE + (c / (COLS - 1)) * X_RANGE * 2;
+        const y = waveHeight(x, z, time);
+
+        const px = originX + x * focal * persp;
+        let py = horizon + (CAM_Y - y) * vScale * persp;
+
+        // Elevação ao redor do mouse
+        let g = 0;
+        if (strength > 0.001) {
+          const dx = px - mouse.x;
+          const dy = py - mouse.y;
+          g = strength * Math.exp(-(dx * dx + dy * dy) / r2);
+          py -= g * 0.55 * vScale * persp;
+        }
+
+        sx[i] = px;
+        sy[i] = py;
+        glow[i] = g;
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+    ctx.strokeStyle = gradient;
+    ctx.fillStyle = gradient;
+    ctx.lineWidth = 0.7;
+
+    // Linhas horizontais (uma por fileira, mais fracas ao fundo)
+    for (let r = 0; r < ROWS; r++) {
+      const depth = 1 - r / (ROWS - 1);
+      ctx.globalAlpha = 0.12 + depth * 0.32;
+      ctx.beginPath();
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        c === 0 ? ctx.moveTo(sx[i], sy[i]) : ctx.lineTo(sx[i], sy[i]);
+      }
+      ctx.stroke();
+    }
+
+    // Linhas em profundidade
+    ctx.globalAlpha = 0.2;
+    ctx.beginPath();
+    for (let c = 0; c < COLS; c++) {
+      for (let r = 0; r < ROWS; r++) {
+        const i = r * COLS + c;
+        r === 0 ? ctx.moveTo(sx[i], sy[i]) : ctx.lineTo(sx[i], sy[i]);
+      }
+    }
+    ctx.stroke();
+
+    // Pontos (crescem e brilham perto do mouse)
+    for (let r = 0; r < ROWS; r++) {
+      const depth = 1 - r / (ROWS - 1);
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        const g = glow[i];
+        const size = 0.8 + depth * 1.8 + g * 3;
+        ctx.globalAlpha = Math.min(1, 0.35 + depth * 0.65 + g * 0.8);
+        ctx.fillRect(sx[i] - size / 2, sy[i] - size / 2, size, size);
+      }
+    }
+
+    // Brilho suave ao redor do mouse
+    if (mouse.strength > 0.01) {
+      const halo = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS * 1.3);
+      halo.addColorStop(0, `rgba(${TONE_B}, ${0.16 * mouse.strength})`);
+      halo.addColorStop(1, `rgba(${TONE_B}, 0)`);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = halo;
+      ctx.fillRect(mouse.x - MOUSE_RADIUS * 1.3, mouse.y - MOUSE_RADIUS * 1.3, MOUSE_RADIUS * 2.6, MOUSE_RADIUS * 2.6);
+    }
+
+    // Dissolve a malha perto do horizonte
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = 1;
+    const fade = ctx.createLinearGradient(0, horizon - h * 0.08, 0, horizon + h * 0.22);
+    fade.addColorStop(0, "rgba(0,0,0,1)");
+    fade.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, w, horizon + h * 0.22);
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function frame() {
+    if (!reduceMotion) time += 0.016;
+
+    // Movimento suave do mouse e da intensidade
+    if (mouse.x < -9000) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+    mouse.x += (mouse.tx - mouse.x) * 0.12;
+    mouse.y += (mouse.ty - mouse.y) * 0.12;
+    mouse.strength += (mouse.target - mouse.strength) * 0.06;
+
+    computePoints();
+    draw();
+
+    const settling = Math.abs(mouse.target - mouse.strength) > 0.002;
+    if (running && (!reduceMotion || settling)) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function start() {
+    running = true;
+    if (!rafId) rafId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  card.addEventListener("pointermove", (e) => {
+    const rect = card.getBoundingClientRect();
+    mouse.tx = e.clientX - rect.left;
+    mouse.ty = e.clientY - rect.top;
+    mouse.target = 1;
+    if (reduceMotion && running && !rafId) rafId = requestAnimationFrame(frame);
+  });
+  card.addEventListener("pointerleave", () => {
+    mouse.target = 0;
+    if (reduceMotion && running && !rafId) rafId = requestAnimationFrame(frame);
+  });
+
+  window.addEventListener("resize", () => {
+    resize();
+    if (!rafId) { computePoints(); draw(); }
+  });
+
+  // Só anima quando o hero está visível na tela
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(card);
+  } else {
+    start();
+  }
+
+  resize();
+  computePoints();
+  draw();
+}

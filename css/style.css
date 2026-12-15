@@ -4,11 +4,16 @@
 
 :root {
   /* Cores da marca */
-  --color-primary: #535387;        /* azul-índigo da logo */
-  --color-primary-dark: #3d3d66;   /* hover */
-  --color-primary-darker: #24243f; /* seções escuras */
-  --color-primary-light: #8a8ab8;  /* detalhes */
-  --color-primary-soft: #eeeef6;   /* fundos claros */
+  --color-primary: #3e4095;        /* cor principal da marca */
+  --color-primary-dark: #2f3175;   /* hover */
+  --color-primary-darker: #15163d; /* seções escuras */
+  --color-primary-deep: #0a0b22;   /* fundo do hero */
+  --color-primary-light: #7f82d8;  /* detalhes */
+  --color-primary-soft: #ececf8;   /* fundos claros */
+
+  /* Segundo tom (mistura com o principal) */
+  --color-accent: #38b6ff;
+  --gradient-brand: linear-gradient(90deg, #6f73e8, var(--color-accent));
 
   /* Neutros */
   --color-white: #ffffff;
@@ -172,34 +177,75 @@ svg { display: block; }
 .nav__link:hover, .nav__link.is-active { color: var(--color-primary); }
 
 /* ---------- Hero ---------- */
-.hero {
-  padding: calc(var(--header-h) + 48px) 0 72px;
+.hero { padding: calc(var(--header-h) + 8px) 10px 0; }
+.hero__card {
+  position: relative;
+  overflow: hidden;
+  min-height: min(720px, calc(100svh - var(--header-h) - 24px));
+  display: flex;
+  align-items: center;
+  border-radius: 24px;
   background:
-    radial-gradient(circle at 85% 20%, var(--color-primary-soft), transparent 55%),
-    var(--color-white);
+    radial-gradient(ellipse at 80% 70%, rgba(62, 64, 149, 0.35), transparent 60%),
+    var(--color-primary-deep);
+  color: var(--color-white);
 }
-.hero__inner { display: grid; gap: 48px; align-items: center; }
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Escurece a esquerda para o texto ficar legível sobre a malha */
+.hero__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 11, 34, 0.85) 0%, rgba(10, 11, 34, 0.35) 55%, transparent 80%);
+  pointer-events: none;
+}
+.hero__inner { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 72px; }
+.hero__content { max-width: 640px; }
 .hero__title {
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
   font-weight: 300;
-  line-height: 1.15;
-  color: var(--color-primary-darker);
-  margin-bottom: 20px;
+  line-height: 1.12;
+  margin-bottom: 24px;
 }
 .hero__subtitle {
   font-size: 1.1rem;
-  color: var(--color-text-muted);
-  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 36px;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero__media img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 24px;
-  box-shadow: var(--shadow-md);
-  background: var(--color-primary-soft);
+
+.eyebrow--light { color: var(--color-accent); }
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 400;
 }
+
+.btn--gradient {
+  background: var(--gradient-brand);
+  background-size: 150% 100%;
+  background-position: 0 0;
+  color: var(--color-white);
+  box-shadow: 0 10px 30px rgba(56, 182, 255, 0.25);
+  transition: background-position 0.4s ease, transform var(--transition), box-shadow var(--transition);
+}
+.btn--gradient:hover { background-position: 100% 0; box-shadow: 0 14px 36px rgba(56, 182, 255, 0.4); }
+.btn__arrow {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--transition);
+}
+.btn:hover .btn__arrow { transform: translateX(4px); }
+
+.btn--ghost { border-color: rgba(255, 255, 255, 0.35); color: var(--color-white); }
+.btn--ghost:hover { border-color: var(--color-white); background: rgba(255, 255, 255, 0.08); }
 
 /* ---------- Cards de soluções ---------- */
 .cards { display: grid; gap: 20px; }
@@ -403,8 +449,8 @@ svg { display: block; }
   }
   .nav__link:hover::after, .nav__link.is-active::after { transform: scaleX(1); }
 
-  .hero { padding: calc(var(--header-h) + 80px) 0 112px; }
-  .hero__inner { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+  .hero { padding: calc(var(--header-h) + 8px) 20px 0; }
+  .hero__card { border-radius: 32px; }
 
   .cards { grid-template-columns: repeat(4, 1fr); }
   .about { grid-template-columns: 1fr 1fr; gap: 80px; }
