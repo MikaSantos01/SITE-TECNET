@@ -465,21 +465,17 @@ svg { display: block; }
   to { opacity: 1; transform: none; }
 }
 
-.product__icon {
-  width: 52px; height: 52px;
+.product__logo {
+  width: 68px; height: 68px;
   display: grid; place-items: center;
-  border-radius: 14px;
-  background: var(--gradient-brand);
+  border-radius: 18px;
+  background: var(--color-white);
   margin-bottom: 22px;
-  box-shadow: 0 8px 20px rgba(56, 182, 255, 0.25);
-  transition: transform 0.35s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.product:hover .product__icon { transform: rotate(-6deg) scale(1.06); }
-.product__icon svg {
-  width: 26px; height: 26px;
-  fill: none; stroke: var(--color-white); stroke-width: 1.7;
-  stroke-linecap: round; stroke-linejoin: round;
-}
+.product:hover .product__logo { transform: rotate(-6deg) scale(1.06); box-shadow: 0 12px 30px rgba(56, 182, 255, 0.35); }
+.product__logo img { width: 44px; height: 44px; object-fit: contain; }
 .product__tag {
   align-self: flex-start;
   font-size: 0.7rem;
@@ -841,3 +837,6 @@ svg { display: block; }
 @media (min-width: 1200px) {
   .sla { grid-template-columns: repeat(5, 1fr); }
 }
+
+.sla__note a { color: var(--color-primary); font-weight: 600; border-bottom: 1px solid currentColor; }
+.sla__note a:hover { color: var(--color-primary-dark); }
