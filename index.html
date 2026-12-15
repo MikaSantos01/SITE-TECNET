@@ -77,43 +77,79 @@
     <!-- ===== Soluções ===== -->
     <section class="section" id="solucoes">
       <div class="container">
-        <header class="section__header reveal">
-          <span class="eyebrow">Soluções</span>
-          <h2 class="section__title">O que entregamos</h2>
+        <header class="section__header section__header--split reveal">
+          <div>
+            <span class="eyebrow">Soluções</span>
+            <h2 class="section__title">Áreas em que atuamos</h2>
+            <p class="section__lead">Do licenciamento ao equipamento, atendemos cada tipo de cliente com uma equipe que conhece o processo de compra.</p>
+          </div>
+          <a href="#contato" class="btn btn--primary js-whatsapp" target="_blank" rel="noopener">
+            Fale com um especialista
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </header>
 
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2M12 13h5"/></svg>
-            </div>
-            <h3 class="card__title">Software e Licenciamento</h3>
-            <p class="card__text">Licenças originais Adobe e Microsoft, com orientação na escolha do plano certo.</p>
-          </article>
+        <div class="areas reveal">
+          <div class="areas__tabs" role="tablist" aria-label="Áreas de atuação">
+            <button class="area-tab is-active" role="tab" id="tab-software" aria-selected="true" aria-controls="panel-software">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2M12 13h5"/></svg>
+              Software e Licenciamento
+            </button>
+            <button class="area-tab" role="tab" id="tab-hardware" aria-selected="false" aria-controls="panel-hardware" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+              Hardware Corporativo
+            </button>
+            <button class="area-tab" role="tab" id="tab-governo" aria-selected="false" aria-controls="panel-governo" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
+              Governo
+            </button>
+            <button class="area-tab" role="tab" id="tab-educacional" aria-selected="false" aria-controls="panel-educacional" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>
+              Educacional
+            </button>
+          </div>
 
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
-            </div>
-            <h3 class="card__title">Hardware Corporativo</h3>
-            <p class="card__text">Notebooks, desktops e equipamentos corporativos para o dia a dia da sua equipe.</p>
-          </article>
+          <div class="areas__panels">
+            <article class="area-panel is-active" role="tabpanel" id="panel-software" aria-labelledby="tab-software">
+              <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=70"
+                   alt="Notebook aberto sobre a mesa com tela colorida" loading="lazy">
+              <div class="area-panel__body">
+                <span class="pill">Software e Licenciamento</span>
+                <p>Licenças originais Adobe e Microsoft, com orientação na escolha do plano certo para a sua equipe.</p>
+                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
-            </div>
-            <h3 class="card__title">Governo</h3>
-            <p class="card__text">Atendimento a órgãos públicos, com documentação e propostas para cada processo.</p>
-          </article>
+            <article class="area-panel" role="tabpanel" id="panel-hardware" aria-labelledby="tab-hardware" hidden>
+              <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=1200&q=70"
+                   alt="Notebook corporativo em uma mesa de trabalho" loading="lazy">
+              <div class="area-panel__body">
+                <span class="pill">Hardware Corporativo</span>
+                <p>Notebooks, desktops e equipamentos corporativos para o dia a dia da sua equipe.</p>
+                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>
-            </div>
-            <h3 class="card__title">Educacional</h3>
-            <p class="card__text">Licenças e equipamentos para instituições do setor educacional.</p>
-          </article>
+            <article class="area-panel" role="tabpanel" id="panel-governo" aria-labelledby="tab-governo" hidden>
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=70"
+                   alt="Mesa com documentos, gráficos e notebook durante uma análise de proposta" loading="lazy">
+              <div class="area-panel__body">
+                <span class="pill">Governo</span>
+                <p>Atendimento a órgãos públicos, com documentação e propostas preparadas para cada processo.</p>
+                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="area-panel" role="tabpanel" id="panel-educacional" aria-labelledby="tab-educacional" hidden>
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=70"
+                   alt="Estudantes em sala de aula usando notebooks" loading="lazy">
+              <div class="area-panel__body">
+                <span class="pill">Educacional</span>
+                <p>Licenças e equipamentos para instituições do setor educacional.</p>
+                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -132,42 +168,70 @@
 
     <!-- ===== Sobre ===== -->
     <section class="section" id="sobre">
-      <div class="container about">
-        <div class="about__media reveal">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70"
-               alt="Equipe reunida em volta de uma mesa trabalhando com notebooks"
-               width="900" height="600" loading="lazy">
-        </div>
-        <div class="about__content reveal">
-          <span class="eyebrow">Sobre</span>
-          <h2 class="section__title">Sobre a TECNET</h2>
-          <p class="about__text">
-            A Tecnet Corporation do Brasil atua desde 2014 levando tecnologia original a empresas,
-            órgãos públicos e instituições de ensino. Com atuação em Pernambuco e São Paulo, somos
-            revenda oficial Adobe e Microsoft.
-          </p>
+      <div class="container">
+        <header class="section__header section__header--split reveal">
+          <div>
+            <span class="eyebrow">Sobre</span>
+            <h2 class="section__title">O diferencial TECNET</h2>
+            <p class="section__lead">
+              A Tecnet Corporation do Brasil atua desde 2014 levando tecnologia original a empresas,
+              órgãos públicos e instituições educacionais, com atuação em Pernambuco e São Paulo.
+            </p>
+          </div>
+          <div class="carousel__nav">
+            <button class="carousel__btn" id="diffPrev" aria-label="Diferencial anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="carousel__btn" id="diffNext" aria-label="Próximo diferencial">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </header>
+      </div>
 
-          <ul class="features">
-            <li class="feature">
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-              </span>
-              <span class="feature__label">Revenda oficial</span>
-            </li>
-            <li class="feature">
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
-              </span>
-              <span class="feature__label">Atendimento especializado</span>
-            </li>
-            <li class="feature">
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
-              </span>
-              <span class="feature__label">Experiência com governo</span>
-            </li>
-          </ul>
-        </div>
+      <div class="carousel reveal">
+        <ul class="carousel__track" id="diffTrack" aria-label="Diferenciais da TECNET">
+          <li class="diff-card">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=70"
+                 alt="Escritório corporativo moderno e iluminado" loading="lazy">
+            <div class="diff-card__body">
+              <p class="diff-card__text">Revenda oficial e autorizada Adobe e Microsoft, com licenças 100% originais.</p>
+              <span class="pill">Revenda oficial</span>
+            </div>
+          </li>
+          <li class="diff-card">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=70"
+                 alt="Equipe conversando em reunião de trabalho" loading="lazy">
+            <div class="diff-card__body">
+              <p class="diff-card__text">Uma equipe que entende a sua necessidade e indica a solução certa antes da compra.</p>
+              <span class="pill">Atendimento especializado</span>
+            </div>
+          </li>
+          <li class="diff-card">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70"
+                 alt="Fachada de prédios corporativos vista de baixo" loading="lazy">
+            <div class="diff-card__body">
+              <p class="diff-card__text">Experiência com as exigências de compras do setor público, da proposta à entrega.</p>
+              <span class="pill">Experiência com governo</span>
+            </div>
+          </li>
+          <li class="diff-card">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70"
+                 alt="Equipe reunida em volta de uma mesa trabalhando com notebooks" loading="lazy">
+            <div class="diff-card__body">
+              <p class="diff-card__text">Presença em Pernambuco e São Paulo para atender a sua organização de perto.</p>
+              <span class="pill">Atuação em PE e SP</span>
+            </div>
+          </li>
+          <li class="diff-card">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=70"
+                 alt="Profissionais apertando as mãos ao fechar um acordo" loading="lazy">
+            <div class="diff-card__body">
+              <p class="diff-card__text">Desde 2014 fornecendo tecnologia original para empresas, governo e educação.</p>
+              <span class="pill">Desde 2014</span>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 

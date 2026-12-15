@@ -82,7 +82,100 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("ano").textContent = new Date().getFullYear();
 
   initHeroWave();
+  initAreaTabs();
+  initCarousel();
 });
+
+/* =========================================================
+   Soluções – abas com imagem
+   ========================================================= */
+function initAreaTabs() {
+  const tabs = [...document.querySelectorAll(".area-tab")];
+  if (!tabs.length) return;
+
+  const activate = (tab, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      panel.classList.toggle("is-active", on);
+      panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+    // No celular, mantém a aba escolhida visível na faixa rolável
+    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", (e) => {
+      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (e.key in keys) {
+        e.preventDefault();
+        activate(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
+      } else if (e.key === "Home") {
+        e.preventDefault(); activate(tabs[0], true);
+      } else if (e.key === "End") {
+        e.preventDefault(); activate(tabs[tabs.length - 1], true);
+      }
+    });
+  });
+}
+
+/* =========================================================
+   Sobre – carrossel de diferenciais (setas + arrastar)
+   ========================================================= */
+function initCarousel() {
+  const track = document.getElementById("diffTrack");
+  const prev = document.getElementById("diffPrev");
+  const next = document.getElementById("diffNext");
+  if (!track) return;
+
+  const step = () => {
+    const card = track.querySelector(".diff-card");
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    return card ? card.getBoundingClientRect().width + gap : 300;
+  };
+
+  const updateButtons = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+  };
+
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
+
+  // Arrastar com o mouse (no toque, a rolagem nativa já funciona)
+  let startX = 0, startScroll = 0, dragging = false, moved = false;
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    dragging = true; moved = false;
+    startX = e.clientX; startScroll = track.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4 && !moved) { moved = true; track.classList.add("is-dragging"); }
+    if (moved) track.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    if (moved) {
+      // Solta e encaixa no card mais próximo
+      const s = step();
+      const target = Math.round(track.scrollLeft / s) * s;
+      track.classList.remove("is-dragging");
+      track.scrollTo({ left: target, behavior: "smooth" });
+    }
+  });
+}
 
 /* =========================================================
    Hero – malha de pontos em onda que reage ao mouse
