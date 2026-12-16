@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TECNET | Revenda oficial Adobe e Microsoft</title>
-  <meta name="description" content="TECNET – Tecnet Corporation do Brasil. Desde 2014, revenda oficial Adobe e Microsoft. Licenças de software originais para empresas, governo e setor educacional em PE e SP.">
+  <meta name="description" content="TECNET – Tecnet Corporation do Brasil. Desde 2014, revenda oficial Adobe e Microsoft. Licenças de software originais para empresas, governo e setor educacional em Pernambuco.">
   <link rel="canonical" href="https://tecnetbr.com/">
 
   <!-- Open Graph -->
@@ -100,14 +100,6 @@
             <button class="area-tab" role="tab" id="tab-suporte" aria-selected="false" aria-controls="panel-suporte" tabindex="-1">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
               Suporte Técnico
-            </button>
-            <button class="area-tab" role="tab" id="tab-governo" aria-selected="false" aria-controls="panel-governo" tabindex="-1">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
-              Governo
-            </button>
-            <button class="area-tab" role="tab" id="tab-educacional" aria-selected="false" aria-controls="panel-educacional" tabindex="-1">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>
-              Educacional
             </button>
           </div>
 
@@ -273,32 +265,6 @@
                 </div>
               </div>
             </article>
-
-            <article class="area-panel" role="tabpanel" id="panel-governo" aria-labelledby="tab-governo" hidden>
-              <div class="area-panel__media">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=70"
-                     alt="Mesa com documentos, gráficos e notebook durante uma análise de proposta" loading="lazy">
-              </div>
-              <div class="area-panel__side">
-                <span class="pill pill--soft">Governo</span>
-                <h3 class="area-panel__title">Atendimento ao setor público</h3>
-                <p class="area-panel__text">Atendimento a órgãos públicos, com documentação e propostas preparadas para cada processo.</p>
-                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-
-            <article class="area-panel" role="tabpanel" id="panel-educacional" aria-labelledby="tab-educacional" hidden>
-              <div class="area-panel__media">
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=70"
-                     alt="Estudantes em sala de aula usando notebooks" loading="lazy">
-              </div>
-              <div class="area-panel__side">
-                <span class="pill pill--soft">Educacional</span>
-                <h3 class="area-panel__title">Tecnologia para a educação</h3>
-                <p class="area-panel__text">Licenças de software para instituições do setor educacional.</p>
-                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
           </div>
         </div>
       </div>
@@ -387,68 +353,97 @@
     </section>
 
     <!-- ===== Sobre ===== -->
-    <section class="section" id="sobre">
+    <section class="section about" id="sobre">
       <div class="container">
         <header class="section__header section__header--split reveal">
           <div>
             <span class="eyebrow">Sobre</span>
-            <h2 class="section__title">O diferencial TECNET</h2>
+            <h2 class="section__title">O diferencial <span class="text-gradient">TECNET</span></h2>
             <p class="section__lead">
               A Tecnet Corporation do Brasil atua desde 2014 levando tecnologia original a empresas,
-              órgãos públicos e instituições educacionais, com atuação em Pernambuco e São Paulo.
+              órgãos públicos e instituições educacionais, com atuação em Pernambuco.
             </p>
           </div>
-          <div class="carousel__nav">
-            <button class="carousel__btn" id="diffPrev" aria-label="Diferencial anterior">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-            </button>
-            <button class="carousel__btn" id="diffNext" aria-label="Próximo diferencial">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
         </header>
-      </div>
 
-      <div class="carousel reveal">
-        <ul class="carousel__track" id="diffTrack" aria-label="Diferenciais da TECNET">
-          <li class="diff-card">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=70"
-                 alt="Escritório corporativo moderno e iluminado" loading="lazy">
-            <div class="diff-card__body">
-              <p class="diff-card__text">Revenda oficial e autorizada Adobe e Microsoft, com licenças 100% originais.</p>
-              <span class="pill">Revenda oficial</span>
+        <!-- Diferenciais em grade "bento": cards de tamanhos diferentes -->
+        <!-- Diferenciais em abas: um por vez, com setas e passagem automática -->
+        <div class="diff-nav reveal">
+          <div class="diff-tabs" id="diffTabs" role="tablist" aria-label="Diferenciais da TECNET"></div>
+          <div class="diff-arrows">
+            <button class="diff-arrow" id="diffPrev" type="button" aria-label="Diferencial anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="diff-arrow" id="diffNext" type="button" aria-label="Próximo diferencial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ul class="bento bento--slides reveal" id="diffSlides">
+          <li class="bento__card bento__card--hero" data-tab="Desde 2014">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=70" alt="Profissionais apertando as mãos ao fechar um acordo" loading="lazy">
+            <div class="bento__body">
+              <span class="bento__tag">Desde 2014</span>
+              <h3 class="bento__title bento__title--xl">Tecnologia original para empresas, governo e educação</h3>
+              <p class="bento__text">Mais de uma década levando licenças Adobe e Microsoft para organizações de todos os tamanhos.</p>
             </div>
           </li>
-          <li class="diff-card">
-            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=70"
-                 alt="Equipe conversando em reunião de trabalho" loading="lazy">
-            <div class="diff-card__body">
-              <p class="diff-card__text">Uma equipe que entende a sua necessidade e indica a solução certa antes da compra.</p>
-              <span class="pill">Atendimento especializado</span>
+
+          <li class="bento__card bento__card--clients" data-tab="Nossos clientes">
+            <img class="clients__bg" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy">
+            <div class="clients__head">
+              <span class="pill pill--glass">Para quem trabalhamos</span>
+              <h3 class="bento__title">Nossos clientes</h3>
+              <p class="bento__text">Do órgão público à empresa privada, cada setor compra de um jeito. A TECNET acompanha o processo de cada um, da escolha da licença ao suporte depois da compra.</p>
+            </div>
+            <ul class="clients__grid">
+              <li class="client-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&h=320&q=70" alt="Documentos e notebook sobre uma mesa de análise" loading="lazy">
+                <div class="client-card__body">
+                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
+                  <h4>Governo</h4>
+                  <p>Órgãos públicos, com propostas e documentação preparadas para cada processo de compra.</p>
+                </div>
+              </li>
+              <li class="client-card">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&h=320&q=70" alt="Estudantes em sala de aula usando notebooks" loading="lazy">
+                <div class="client-card__body">
+                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
+                  <h4>Educacional</h4>
+                  <p>Escolas, faculdades e universidades, com licenças para alunos, professores e equipe.</p>
+                </div>
+              </li>
+              <li class="client-card">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&h=320&q=70" alt="Escritório corporativo moderno" loading="lazy">
+                <div class="client-card__body">
+                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></span>
+                  <h4>Privado</h4>
+                  <p>Empresas de todos os portes, da primeira licença às renovações.</p>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li class="bento__card bento__card--photo" data-tab="Governo">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=70" alt="Fachada de prédios corporativos vista de baixo" loading="lazy">
+            <div class="bento__body">
+              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
+              <h3 class="bento__title">Experiência com governo</h3>
+              <p class="bento__text">Conhecemos as exigências de compras do setor público, da proposta à entrega.</p>
             </div>
           </li>
-          <li class="diff-card">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70"
-                 alt="Fachada de prédios corporativos vista de baixo" loading="lazy">
-            <div class="diff-card__body">
-              <p class="diff-card__text">Experiência com as exigências de compras do setor público, da proposta à entrega.</p>
-              <span class="pill">Experiência com governo</span>
+
+          <li class="bento__card bento__card--photo" data-tab="Atendimento">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=70" alt="Equipe conversando em reunião de trabalho" loading="lazy">
+            <div class="bento__body">
+              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.5 3.5 5.2"/></svg></span>
+              <h3 class="bento__title">Atendimento especializado</h3>
+              <p class="bento__text">Uma equipe que entende a sua necessidade e indica a solução certa antes da compra.</p>
             </div>
           </li>
-          <li class="diff-card">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70"
-                 alt="Equipe reunida em volta de uma mesa trabalhando com notebooks" loading="lazy">
-            <div class="diff-card__body">
-              <p class="diff-card__text">Presença em Pernambuco e São Paulo para atender a sua organização de perto.</p>
-              <span class="pill">Atuação em PE e SP</span>
-            </div>
-          </li>
-          <li class="diff-card">
-            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=70"
-                 alt="Profissionais apertando as mãos ao fechar um acordo" loading="lazy">
-            <div class="diff-card__body">
-              <p class="diff-card__text">Desde 2014 fornecendo tecnologia original para empresas, governo e educação.</p>
-              <span class="pill">Desde 2014</span>
+
+          <li class="bento__card bento__card--photo" data-tab="Pernambuco">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=70" alt="Equipe reunida em uma sala de reunião colorida" loading="lazy">
+            <div class="bento__body">
+              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <h3 class="bento__title">Atuação em Pernambuco</h3>
+              <p class="bento__text">Presença em Pernambuco para atender a sua organização de perto.</p>
             </div>
           </li>
         </ul>
@@ -480,10 +475,9 @@
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__title">Telefones</h2>
+        <h2 class="footer__title">Telefone</h2>
         <ul class="footer__list">
           <li><span class="footer__label">Pernambuco</span> <a href="tel:+558141080823">(81) 4108-0823</a></li>
-          <li><span class="footer__label">São Paulo</span> <a href="tel:+551132302592">(11) 3230-2592</a></li>
         </ul>
         <a href="#contato" class="btn btn--whatsapp btn--sm js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
       </div>

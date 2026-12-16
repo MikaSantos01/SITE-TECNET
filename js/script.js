@@ -86,8 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initHeroWave();
   initAreaTabs();
-  initCarousel();
   initLicenses();
+  initDiffSlides();
 });
 
 /* =========================================================
@@ -207,60 +207,7 @@ function initAreaTabs() {
 }
 
 /* =========================================================
-   Sobre – carrossel de diferenciais (setas + arrastar)
-   ========================================================= */
-function initCarousel() {
-  const track = document.getElementById("diffTrack");
-  const prev = document.getElementById("diffPrev");
-  const next = document.getElementById("diffNext");
-  if (!track) return;
-
-  const step = () => {
-    const card = track.querySelector(".diff-card");
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
-    return card ? card.getBoundingClientRect().width + gap : 300;
-  };
-
-  const updateButtons = () => {
-    const max = track.scrollWidth - track.clientWidth - 2;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
-  };
-
-  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
-  track.addEventListener("scroll", updateButtons, { passive: true });
-  window.addEventListener("resize", updateButtons);
-  updateButtons();
-
-  // Arrastar com o mouse (no toque, a rolagem nativa já funciona)
-  let startX = 0, startScroll = 0, dragging = false, moved = false;
-  track.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse") return;
-    dragging = true; moved = false;
-    startX = e.clientX; startScroll = track.scrollLeft;
-  });
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 4 && !moved) { moved = true; track.classList.add("is-dragging"); }
-    if (moved) track.scrollLeft = startScroll - dx;
-  });
-  window.addEventListener("pointerup", () => {
-    if (!dragging) return;
-    dragging = false;
-    if (moved) {
-      // Solta e encaixa no card mais próximo
-      const s = step();
-      const target = Math.round(track.scrollLeft / s) * s;
-      track.classList.remove("is-dragging");
-      track.scrollTo({ left: target, behavior: "smooth" });
-    }
-  });
-}
-
-/* =========================================================
-   Hero – malha de pontos em onda que reage ao mouse
+   Hero – rede de pontos conectados que flutua e reage ao mouse
    Usa tons do azul principal (#3e4095).
    ========================================================= */
 function initHeroWave() {
@@ -272,27 +219,16 @@ function initHeroWave() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const TONE_A = "62, 64, 149";   // azul principal (#3e4095)
-  const TONE_B = "140, 143, 230"; // tom claro do mesmo azul
+  const TONE_B = "127, 130, 216"; // tom claro do mesmo azul
+  const LINK = 130;               // distância máxima para ligar dois pontos (px)
+  const MOUSE_RADIUS = 180;       // alcance do mouse (px)
 
-  const COLS = 64;
-  const ROWS = 34;
-  const X_RANGE = 3.2;            // largura da malha no "mundo"
-  const Z_NEAR = 1;
-  const Z_FAR = 6.5;
-  const CAM_Y = 1;
-  const MOUSE_RADIUS = 150;       // px
-
-  let w = 0, h = 0, focal = 0, originX = 0, horizon = 0, vScale = 0;
-  let gradient;
-  let time = 0;
+  let w = 0, h = 0;
+  let points = [];
   let running = false;
   let rafId = null;
-
-  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, strength: 0, target: 0 };
-  const sx = new Float32Array(COLS * ROWS);
-  const sy = new Float32Array(COLS * ROWS);
-  const glow = new Float32Array(COLS * ROWS);
-  const lift = new Float32Array(COLS * ROWS); // altura de cada ponto (para colorir a bolha)
+  let time = 0;
+  const mouse = { x: -9999, y: -9999, active: false };
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -302,155 +238,96 @@ function initHeroWave() {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    // Mais pontos à direita, onde não há texto
+    const count = Math.min(110, Math.round((w * h) / 9000));
     const mobile = w < 760;
-    focal = Math.max(w, 700) * 0.5;
-    originX = mobile ? w * 0.5 : w * 0.64;
-    horizon = mobile ? h * 0.5 : h * 0.4;
-    vScale = (h - horizon) * 0.95;
-
-    gradient = ctx.createLinearGradient(w * 0.25, 0, w, h);
-    gradient.addColorStop(0, `rgb(${TONE_A})`);
-    gradient.addColorStop(0.55, `rgb(${TONE_A})`);
-    gradient.addColorStop(1, `rgb(${TONE_B})`);
+    points = Array.from({ length: count }, () => ({
+      x: mobile ? Math.random() * w : w * (0.38 + 0.62 * Math.random()),
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1.6 + Math.random() * 2,
+      phase: Math.random() * Math.PI * 2,
+      tone: Math.random() < 0.65 ? TONE_A : TONE_B,
+    }));
   }
 
-  function waveHeight(x, z, t) {
-    return 0.26 * Math.sin(x * 1.1 + t * 0.6) * Math.cos(z * 0.8 - t * 0.45)
-         + 0.12 * Math.sin((x + z) * 0.9 + t * 0.4);
-  }
+  function step() {
+    for (const p of points) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
 
-  function computePoints() {
-    const strength = mouse.strength;
-    const r2 = 2 * MOUSE_RADIUS * MOUSE_RADIUS;
-
-    for (let r = 0; r < ROWS; r++) {
-      const z = Z_NEAR + (r / (ROWS - 1)) * (Z_FAR - Z_NEAR);
-      const persp = 1 / z;
-      for (let c = 0; c < COLS; c++) {
-        const i = r * COLS + c;
-        const x = -X_RANGE + (c / (COLS - 1)) * X_RANGE * 2;
-        const y = waveHeight(x, z, time);
-
-        const px = originX + x * focal * persp;
-        let py = horizon + (CAM_Y - y) * vScale * persp;
-
-        // Elevação ao redor do mouse
-        let g = 0;
-        if (strength > 0.001) {
-          const dx = px - mouse.x;
-          const dy = py - mouse.y;
-          g = strength * Math.exp(-(dx * dx + dy * dy) / r2);
-          py -= g * 0.55 * vScale * persp;
+      // O mouse puxa os pontos de leve, formando um "nó" de conexões
+      if (mouse.active) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const d = Math.hypot(dx, dy);
+        if (d < MOUSE_RADIUS && d > 1) {
+          const f = (1 - d / MOUSE_RADIUS) * 0.6;
+          p.x += (dx / d) * f;
+          p.y += (dy / d) * f;
         }
-
-        sx[i] = px;
-        sy[i] = py;
-        glow[i] = g;
-        lift[i] = y + g * 0.55;
       }
     }
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.strokeStyle = gradient;
-    ctx.fillStyle = gradient;
-    ctx.lineWidth = 0.7;
 
-    // Cor na bolha: preenche cada quadrado da malha, mais forte onde a onda sobe
-    for (let r = 0; r < ROWS - 1; r++) {
-      const depth = 1 - r / (ROWS - 1);
-      for (let c = 0; c < COLS - 1; c++) {
-        const a = r * COLS + c, b = a + 1, d = a + COLS, e = d + 1;
-        const hgt = (lift[a] + lift[b] + lift[d] + lift[e]) / 4;
-        const k = Math.min(1, Math.max(0, (hgt + 0.08) / 0.45));
-        if (k < 0.02) continue;
-        ctx.globalAlpha = k * (0.3 + depth * 0.5);
-        ctx.beginPath();
-        ctx.moveTo(sx[a], sy[a]);
-        ctx.lineTo(sx[b], sy[b]);
-        ctx.lineTo(sx[e], sy[e]);
-        ctx.lineTo(sx[d], sy[d]);
-        ctx.closePath();
-        ctx.fill();
+    // Linhas entre pontos próximos
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i];
+      for (let j = i + 1; j < points.length; j++) {
+        const b = points[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(${TONE_A}, ${(1 - d / LINK) * 0.55})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
       }
     }
 
-    // Linhas horizontais (uma por fileira, mais fracas ao fundo)
-    for (let r = 0; r < ROWS; r++) {
-      const depth = 1 - r / (ROWS - 1);
-      ctx.globalAlpha = 0.12 + depth * 0.32;
-      ctx.beginPath();
-      for (let c = 0; c < COLS; c++) {
-        const i = r * COLS + c;
-        c === 0 ? ctx.moveTo(sx[i], sy[i]) : ctx.lineTo(sx[i], sy[i]);
+    // Linhas do mouse até os pontos ao redor
+    if (mouse.active) {
+      for (const p of points) {
+        const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+        if (d < MOUSE_RADIUS) {
+          ctx.strokeStyle = `rgba(${TONE_A}, ${(1 - d / MOUSE_RADIUS) * 0.8})`;
+          ctx.beginPath();
+          ctx.moveTo(mouse.x, mouse.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
       }
-      ctx.stroke();
-    }
-
-    // Linhas em profundidade
-    ctx.globalAlpha = 0.2;
-    ctx.beginPath();
-    for (let c = 0; c < COLS; c++) {
-      for (let r = 0; r < ROWS; r++) {
-        const i = r * COLS + c;
-        r === 0 ? ctx.moveTo(sx[i], sy[i]) : ctx.lineTo(sx[i], sy[i]);
-      }
-    }
-    ctx.stroke();
-
-    // Pontos (crescem e brilham perto do mouse)
-    for (let r = 0; r < ROWS; r++) {
-      const depth = 1 - r / (ROWS - 1);
-      for (let c = 0; c < COLS; c++) {
-        const i = r * COLS + c;
-        const g = glow[i];
-        const size = 0.8 + depth * 1.8 + g * 3;
-        ctx.globalAlpha = Math.min(1, 0.35 + depth * 0.65 + g * 0.8);
-        ctx.fillRect(sx[i] - size / 2, sy[i] - size / 2, size, size);
-      }
-    }
-
-    // Brilho suave ao redor do mouse
-    if (mouse.strength > 0.01) {
-      const halo = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS * 1.3);
-      halo.addColorStop(0, `rgba(${TONE_B}, ${0.16 * mouse.strength})`);
+      const halo = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS);
+      halo.addColorStop(0, `rgba(${TONE_B}, 0.18)`);
       halo.addColorStop(1, `rgba(${TONE_B}, 0)`);
-      ctx.globalAlpha = 1;
       ctx.fillStyle = halo;
-      ctx.fillRect(mouse.x - MOUSE_RADIUS * 1.3, mouse.y - MOUSE_RADIUS * 1.3, MOUSE_RADIUS * 2.6, MOUSE_RADIUS * 2.6);
+      ctx.fillRect(mouse.x - MOUSE_RADIUS, mouse.y - MOUSE_RADIUS, MOUSE_RADIUS * 2, MOUSE_RADIUS * 2);
     }
 
-    // Dissolve a malha perto do horizonte
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.globalAlpha = 1;
-    const fade = ctx.createLinearGradient(0, horizon - h * 0.08, 0, horizon + h * 0.22);
-    fade.addColorStop(0, "rgba(0,0,0,1)");
-    fade.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, w, horizon + h * 0.22);
-    ctx.globalCompositeOperation = "source-over";
+    // Pontos, piscando devagar
+    for (const p of points) {
+      const twinkle = 0.65 + 0.35 * Math.sin(time * 1.6 + p.phase);
+      const near = mouse.active ? Math.max(0, 1 - Math.hypot(mouse.x - p.x, mouse.y - p.y) / MOUSE_RADIUS) : 0;
+      ctx.fillStyle = `rgba(${p.tone}, ${Math.min(1, 0.75 * twinkle + near * 0.4)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r + near * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   function frame() {
-    if (!reduceMotion) time += 0.016;
-
-    // Movimento suave do mouse e da intensidade
-    if (mouse.x < -9000) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
-    mouse.x += (mouse.tx - mouse.x) * 0.12;
-    mouse.y += (mouse.ty - mouse.y) * 0.12;
-    mouse.strength += (mouse.target - mouse.strength) * 0.06;
-
-    computePoints();
+    time += 0.016;
+    step();
     draw();
-
-    const settling = Math.abs(mouse.target - mouse.strength) > 0.002;
-    if (running && (!reduceMotion || settling)) {
-      rafId = requestAnimationFrame(frame);
-    } else {
-      rafId = null;
-    }
+    rafId = running && !reduceMotion ? requestAnimationFrame(frame) : null;
   }
 
   function start() {
@@ -466,22 +343,22 @@ function initHeroWave() {
 
   card.addEventListener("pointermove", (e) => {
     const rect = card.getBoundingClientRect();
-    mouse.tx = e.clientX - rect.left;
-    mouse.ty = e.clientY - rect.top;
-    mouse.target = 1;
-    if (reduceMotion && running && !rafId) rafId = requestAnimationFrame(frame);
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+    if (reduceMotion) draw();
   });
   card.addEventListener("pointerleave", () => {
-    mouse.target = 0;
-    if (reduceMotion && running && !rafId) rafId = requestAnimationFrame(frame);
+    mouse.active = false;
+    if (reduceMotion) draw();
   });
 
   window.addEventListener("resize", () => {
     resize();
-    if (!rafId) { computePoints(); draw(); }
+    if (!rafId) draw();
   });
 
-  // Só anima quando o hero está visível na tela
+  // Só anima quando o topo está visível na tela
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(card);
   } else {
@@ -489,6 +366,102 @@ function initHeroWave() {
   }
 
   resize();
-  computePoints();
   draw();
+}
+
+/* =========================================================
+   Sobre – diferenciais em abas (um por vez, com passagem automática)
+   ========================================================= */
+function initDiffSlides() {
+  const wrap = document.getElementById("diffSlides");
+  const tabsBox = document.getElementById("diffTabs");
+  if (!wrap || !tabsBox) return;
+
+  const slides = [...wrap.children];
+  const DELAY = 6000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  tabsBox.style.setProperty("--diff-time", `${DELAY}ms`);
+
+  // Uma aba para cada card, com o nome em data-tab
+  const tabs = slides.map((slide, i) => {
+    slide.id = slide.id || `diff-slide-${i}`;
+    slide.setAttribute("role", "tabpanel");
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "diff-tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", slide.id);
+    tab.textContent = slide.dataset.tab;
+    tabsBox.appendChild(tab);
+    return tab;
+  });
+
+  let current = 0;
+  let timer = null;
+  let paused = false;
+
+  const show = (i) => {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === current;
+      s.classList.toggle("is-active", on);
+      s.setAttribute("aria-hidden", String(!on));
+    });
+    tabs.forEach((t, k) => {
+      const on = k === current;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      t.classList.remove("is-timing");
+    });
+    // Mantém a aba ativa visível na faixa rolável (celular)
+    const tab = tabs[current];
+    if (tabsBox.scrollWidth > tabsBox.clientWidth) {
+      tabsBox.scrollTo({ left: tab.offsetLeft - 20, behavior: "smooth" });
+    }
+    restart();
+  };
+
+  const restart = () => {
+    clearTimeout(timer);
+    if (reduceMotion || paused) return;
+    const tab = tabs[current];
+    void tab.offsetWidth; // reinicia a barrinha do tempo
+    tab.classList.add("is-timing");
+    timer = setTimeout(() => show(current + 1), DELAY);
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => show(i));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); tabs[current].focus(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); tabs[current].focus(); }
+    });
+  });
+  document.getElementById("diffNext")?.addEventListener("click", () => show(current + 1));
+  document.getElementById("diffPrev")?.addEventListener("click", () => show(current - 1));
+
+  // Pausa com o mouse em cima e quando a seção não está na tela
+  const pause = (on) => {
+    paused = on;
+    if (on) { clearTimeout(timer); tabs.forEach((t) => t.classList.remove("is-timing")); }
+    else restart();
+  };
+  wrap.addEventListener("mouseenter", () => pause(true));
+  wrap.addEventListener("mouseleave", () => pause(false));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => pause(!entry.isIntersecting), { threshold: 0.3 }).observe(wrap);
+  }
+
+  // Deslizar no celular
+  let startX = null;
+  wrap.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  show(0);
 }

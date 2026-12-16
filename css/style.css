@@ -579,84 +579,6 @@ svg { display: block; }
   color: var(--color-text-muted);
 }
 
-/* ---------- Sobre: carrossel de diferenciais ---------- */
-.carousel__nav { display: flex; gap: 10px; }
-.carousel__btn {
-  width: 52px; height: 52px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-border);
-  background: var(--color-white);
-  cursor: pointer;
-  transition: background var(--transition), border-color var(--transition), opacity var(--transition);
-}
-.carousel__btn svg {
-  width: 20px; height: 20px;
-  fill: none; stroke: var(--color-primary); stroke-width: 2;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-.carousel__btn:hover:not(:disabled) { background: var(--color-primary); border-color: var(--color-primary); }
-.carousel__btn:hover:not(:disabled) svg { stroke: var(--color-white); }
-.carousel__btn:disabled { opacity: 0.35; cursor: default; }
-
-.carousel__track {
-  --edge: max(20px, calc((100vw - var(--container)) / 2 + 20px));
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--edge);
-  padding: 0 var(--edge) 8px;
-  scrollbar-width: none;
-  cursor: grab;
-}
-.carousel__track::-webkit-scrollbar { display: none; }
-.carousel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-
-.diff-card {
-  position: relative;
-  flex: 0 0 clamp(260px, 78vw, 400px);
-  aspect-ratio: 4 / 5;
-  border-radius: 24px;
-  overflow: hidden;
-  scroll-snap-align: start;
-  background: var(--color-primary-soft);
-}
-.diff-card img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  transition: transform 0.8s ease;
-}
-.diff-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(21, 22, 61, 0.88) 0%, rgba(21, 22, 61, 0.25) 50%, transparent 75%);
-  transition: opacity var(--transition);
-}
-.diff-card__body {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  z-index: 1;
-  padding: 24px;
-}
-.diff-card__text {
-  color: var(--color-white);
-  font-size: 0.98rem;
-  margin-bottom: 16px;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-.diff-card:hover img { transform: scale(1.06); }
-
-/* Em telas com mouse, o texto aparece ao passar o mouse */
-@media (hover: hover) {
-  .diff-card::after { opacity: 0.55; }
-  .diff-card:hover::after { opacity: 1; }
-  .diff-card__text { opacity: 0; transform: translateY(12px); }
-  .diff-card:hover .diff-card__text { opacity: 1; transform: none; }
-}
-
 /* ---------- Chamada final ---------- */
 .cta {
   padding: 80px 0;
@@ -729,7 +651,6 @@ svg { display: block; }
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   .partners__list { grid-template-columns: repeat(2, 1fr); }
-  .diff-card { flex-basis: clamp(280px, 44vw, 420px); }
   .footer__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -781,8 +702,6 @@ svg { display: block; }
   .media-card { left: 24px; right: auto; bottom: 24px; max-width: 440px; }
   .areas__tabs { margin: 0; padding: 0; overflow: visible; flex-wrap: wrap; }
 
-  .diff-card { flex-basis: clamp(300px, 30vw, 420px); }
-  .carousel__track { --edge: max(32px, calc((100vw - var(--container)) / 2 + 32px)); }
   .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
 
@@ -1350,3 +1269,462 @@ body { background: var(--color-bg-alt); }
 .sla-explain .sla-pillar--a { --c: #6a6ed6; }
 .sla-explain .sla-flow li { color: rgba(255, 255, 255, 0.9); }
 .sla-explain .sla-flow span { background: rgba(255, 255, 255, 0.16); color: var(--color-white); }
+
+/* =========================================================
+   Mais cor: fotos de fundo em pontos-chave
+   (topo suave · faixa "Como funciona" · chamada final)
+   ========================================================= */
+
+/* Topo: foto de escritório bem suave, tingida de lavanda, por trás da malha */
+.hero__card {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 250, 255, 0.94) 45%, rgba(240, 241, 255, 0.9) 100%),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=70") center / cover no-repeat;
+}
+
+/* Como funciona: faixa azul com foto de equipe */
+.steps-section {
+  position: relative;
+  color: var(--color-white);
+  background:
+    linear-gradient(160deg, rgba(21, 22, 61, 0.92) 0%, rgba(62, 64, 149, 0.85) 100%),
+    url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=70") center / cover no-repeat;
+}
+.steps-section .eyebrow { color: var(--color-accent); }
+.steps-section .section__title { color: var(--color-white); }
+.steps-section .text-gradient { color: var(--color-accent); }
+.steps-section .section__lead { color: rgba(255, 255, 255, 0.78); }
+.steps-section .step,
+.steps-section .step:hover { background: var(--color-white); border-color: transparent; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); }
+.steps-section .step:hover { transform: translateY(-6px); }
+.steps-section .step__icon { box-shadow: none; }
+@media (min-width: 960px) {
+  .steps-section .step { padding: 30px 24px; }
+  .steps-section .steps::before { background: rgba(255, 255, 255, 0.2); }
+  .steps-section .steps::after { background: var(--color-accent); }
+  .steps-section .steps::before,
+  .steps-section .steps::after { top: 59px; z-index: 0; }
+  .steps-section .step { z-index: 1; }
+}
+
+/* Chamada final: card com foto de reunião e o azul da marca */
+.cta__inner {
+  border: 0;
+  color: var(--color-white);
+  background:
+    linear-gradient(120deg, rgba(21, 22, 61, 0.9) 0%, rgba(62, 64, 149, 0.78) 100%),
+    url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=70") center / cover no-repeat;
+  box-shadow: 0 24px 50px rgba(21, 22, 61, 0.2);
+}
+.cta__title { color: var(--color-white); }
+.cta__text { color: rgba(255, 255, 255, 0.8); }
+
+/* Topo: foto de escritório claro, com o texto sobre uma faixa branca à esquerda */
+.hero__card {
+  background: #eef0fb url("https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1800&q=75") right center / cover no-repeat;
+}
+.hero__card::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 32%, rgba(255, 255, 255, 0.2) 50%, transparent 62%);
+}
+.hero__canvas { opacity: 0.85; }
+@media (max-width: 759px) {
+  .hero__card { background-position: 72% center; }
+  .hero__card::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.76) 60%, rgba(255, 255, 255, 0.35) 100%); }
+}
+/* Leitura do texto com a foto mais visível */
+.hero__subtitle { color: var(--color-primary-darker); font-weight: 500; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9); }
+.hero .eyebrow, .hero__title { text-shadow: 0 1px 16px rgba(255, 255, 255, 0.85); }
+
+
+/* =========================================================
+   Sobre: diferenciais em grade "bento"
+   ========================================================= */
+.bento {
+  display: grid;
+  gap: 16px;
+}
+.bento__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 220px;
+  padding: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--color-border);
+  border-radius: 26px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.bento__card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(62, 64, 149, 0.16); }
+
+.bento__icon {
+  width: 52px; height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  background: var(--color-primary-soft);
+  transition: transform 0.4s ease;
+}
+.bento__card:hover .bento__icon { transform: rotate(-8deg) scale(1.08); }
+.bento__icon svg {
+  width: 26px; height: 26px;
+  fill: none; stroke: var(--color-primary); stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.bento__tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.bento__title { font-size: 1.2rem; font-weight: 600; line-height: 1.25; color: var(--color-primary-darker); }
+.bento__title--xl { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; }
+.bento__text { color: var(--color-text-muted); font-size: 0.95rem; }
+
+/* Cards com foto */
+.bento__card--hero,
+.bento__card--photo {
+  justify-content: flex-end;
+  border: 0;
+  color: var(--color-white);
+  background: var(--color-primary-darker);
+}
+.bento__card--hero > img,
+.bento__card--photo > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+.bento__card--hero:hover > img,
+.bento__card--photo:hover > img { transform: scale(1.06); }
+.bento__card--hero::after,
+.bento__card--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(21, 22, 61, 0.05) 20%, rgba(21, 22, 61, 0.88) 100%);
+}
+.bento__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.bento__card--hero .bento__title,
+.bento__card--photo .bento__title { color: var(--color-white); }
+.bento__card--hero .bento__text,
+.bento__card--photo .bento__text { color: rgba(255, 255, 255, 0.85); max-width: 48ch; }
+.bento__card--hero { min-height: 380px; padding: 34px; }
+.bento__icon--glass { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(6px); }
+.bento__icon--glass svg { stroke: var(--color-white); }
+
+/* Card azul da marca */
+.bento__card--blue {
+  border: 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(154, 157, 240, 0.45), transparent 60%),
+    var(--color-primary);
+}
+.bento__card--blue .bento__icon { background: rgba(255, 255, 255, 0.16); }
+.bento__card--blue .bento__icon svg { stroke: var(--color-white); }
+.bento__card--blue .bento__title { color: var(--color-white); }
+.bento__card--blue .bento__text { color: rgba(255, 255, 255, 0.82); }
+.bento__logos {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bento__logos img {
+  height: 38px; width: auto;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+
+@media (min-width: 700px) {
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento__card--hero, .bento__card--wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    grid-template-areas:
+      "hero hero blue"
+      "hero hero photo"
+      "team wide wide";
+  }
+  .bento__card--hero { grid-area: hero; min-height: 0; }
+  .bento__card--blue { grid-area: blue; }
+  .bento__card--photo { grid-area: photo; min-height: 260px; }
+  .bento__card:nth-child(4) { grid-area: team; }
+  .bento__card--wide { grid-area: wide; flex-direction: row; align-items: center; gap: 40px; }
+  .bento__card--wide > div:first-child { flex: 1; }
+  .bento__route { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* Bento: card "Nossos clientes" com os três setores */
+.bento__segments { width: 100%; display: grid; gap: 8px; margin-top: auto; padding-top: 6px; }
+.bento__segments li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  transition: background var(--transition), transform var(--transition);
+}
+.bento__segments li:hover { background: rgba(255, 255, 255, 0.2); transform: translateX(4px); }
+.bento__segments svg {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  fill: none; stroke: var(--color-white); stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.bento__segments span { display: flex; flex-direction: column; font-size: 0.78rem; color: rgba(255, 255, 255, 0.75); line-height: 1.3; }
+.bento__segments b { font-size: 0.95rem; color: var(--color-white); font-weight: 600; }
+@media (min-width: 1024px) {
+  .bento__card--blue { padding: 24px; gap: 8px; }
+  .bento__card--blue .bento__icon { display: none; }
+}
+
+/* Bento: miniaturas com foto nos setores de clientes */
+.bento__segments img {
+  flex-shrink: 0;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.bento__card--blue {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(154, 157, 240, 0.55), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(98, 102, 220, 0.5), transparent 60%),
+    var(--color-primary);
+}
+
+/* Bento: card largo com foto, texto à esquerda */
+.bento__card--wide.bento__card--photo { min-height: 240px; }
+.bento__card--wide.bento__card--photo::after {
+  background: linear-gradient(90deg, rgba(21, 22, 61, 0.9) 0%, rgba(62, 64, 149, 0.6) 45%, rgba(62, 64, 149, 0.05) 100%);
+}
+@media (min-width: 1024px) {
+  .bento__card--wide.bento__card--photo { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  .bento__card--wide .bento__body { max-width: 380px; }
+}
+
+/* =========================================================
+   Diferencial em abas: um card grande por vez
+   ========================================================= */
+.diff-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.diff-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 2px 20px;
+}
+.diff-tabs::-webkit-scrollbar { display: none; }
+.diff-tab {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 11px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-text);
+  font: 600 0.9rem var(--font-base);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.diff-tab:hover { border-color: var(--color-primary-light); color: var(--color-primary); }
+.diff-tab.is-active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+.diff-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+/* Barrinha do tempo da passagem automática */
+.diff-tab::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: 0;
+  background: rgba(255, 255, 255, 0.7);
+}
+.diff-tab.is-active.is-timing::after { animation: diff-timer var(--diff-time, 6s) linear forwards; }
+@keyframes diff-timer { to { width: 100%; } }
+
+.diff-arrows { display: none; gap: 10px; }
+.diff-arrow {
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.diff-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diff-arrow:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+
+/* Slides empilhados; só o ativo aparece */
+.bento--slides {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: none;
+}
+.bento--slides > .bento__card {
+  grid-area: 1 / 1;
+  min-height: 460px;
+  padding: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.6s;
+}
+.bento--slides > .bento__card.is-active { opacity: 1; visibility: visible; transform: none; }
+.bento--slides > .bento__card:hover { transform: none; box-shadow: var(--shadow-sm); }
+.bento--slides > .bento__card.is-active > img { animation: slide-zoom 7s ease-out both; }
+@keyframes slide-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+.bento--slides .bento__title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 500; }
+.bento--slides .bento__title--xl { font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 400; }
+.bento--slides .bento__text { font-size: 1.02rem; max-width: 56ch; }
+.bento--slides .bento__body { max-width: 640px; }
+.bento--slides .bento__card--photo::after,
+.bento--slides .bento__card--hero::after {
+  background: linear-gradient(90deg, rgba(21, 22, 61, 0.88) 0%, rgba(21, 22, 61, 0.55) 45%, rgba(21, 22, 61, 0.1) 100%),
+              linear-gradient(0deg, rgba(21, 22, 61, 0.6) 0%, transparent 50%);
+}
+/* Slide de clientes: setores lado a lado */
+.bento--slides .bento__card--blue { justify-content: center; padding: 40px; }
+.bento--slides .bento__card--blue .bento__icon { display: grid; }
+.bento--slides .bento__segments { margin-top: 12px; gap: 12px; }
+.bento--slides .bento__segments img { width: 64px; height: 64px; border-radius: 14px; }
+.bento--slides .bento__segments li { padding: 14px 16px; }
+.bento--slides .bento__segments b { font-size: 1.1rem; }
+
+@media (min-width: 700px) {
+  .bento--slides .bento__card--hero, .bento--slides .bento__card--wide { grid-column: auto; }
+  .bento--slides .bento__segments { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .diff-arrows { display: flex; }
+  .diff-tabs { margin: 0; padding: 2px; flex-wrap: wrap; }
+  .bento--slides > .bento__card { min-height: 500px; padding: 48px; }
+}
+@media (min-width: 1024px) {
+  .bento--slides { grid-template-columns: 1fr; grid-template-areas: none; }
+  .bento--slides > .bento__card,
+  .bento--slides > .bento__card:nth-child(4) { grid-area: 1 / 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento--slides > .bento__card { transition: none; }
+  .bento--slides > .bento__card.is-active > img { animation: none; }
+  .diff-tab.is-active.is-timing::after { animation: none; }
+}
+
+/* =========================================================
+   Slide "Nossos clientes": foto de fundo + cards por setor
+   ========================================================= */
+.bento__card--clients {
+  justify-content: center;
+  gap: 24px;
+  color: var(--color-white);
+  background: var(--color-primary-darker, #1d1e52);
+}
+.clients__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.bento__card--clients::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(21, 22, 61, 0.9) 0%, rgba(40, 42, 110, 0.62) 55%, rgba(62, 64, 149, 0.4) 100%),
+    linear-gradient(0deg, rgba(21, 22, 61, 0.7) 0%, transparent 55%);
+}
+.clients__head, .clients__grid { position: relative; z-index: 2; }
+.clients__head { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.bento__card--clients .bento__title { color: var(--color-white); }
+.bento__card--clients .bento__text { color: rgba(255, 255, 255, 0.82); }
+.pill--glass {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.clients__grid { display: grid; gap: 14px; width: 100%; }
+.client-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: transform var(--transition), background var(--transition);
+}
+.client-card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.16); }
+.client-card > img { width: 100%; height: 110px; object-fit: cover; }
+.client-card__body { position: relative; padding: 28px 18px 18px; }
+.client-card__icon {
+  position: absolute;
+  top: -22px; left: 18px;
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 8px 20px rgba(21, 22, 61, 0.3);
+}
+.client-card__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.client-card h4 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 600; color: var(--color-white); }
+.client-card p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 699px) {
+  .client-card { flex-direction: row; }
+  .client-card > img { width: 96px; height: auto; flex-shrink: 0; }
+  .client-card__icon { display: none; }
+  .client-card__body { padding: 14px 16px; }
+}
+@media (min-width: 700px) {
+  .clients__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .client-card > img { height: 130px; }
+}

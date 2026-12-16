@@ -66,7 +66,6 @@ O site deve transmitir a credibilidade de revenda oficial e gerar pedidos de cot
 ## 📞 Contato TECNET
 - 📧 sac@tecnetbr.com
 - 📱 PE: (81) 4108-0823
-- 📱 SP: (11) 3230-2592
 
 ---
 <p align="center">© TECNET – Tecnet Corporation do Brasil. Todos os direitos reservados.</p>
