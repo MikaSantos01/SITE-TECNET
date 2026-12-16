@@ -66,14 +66,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- Link ativo no menu ---------- */
-  const sections = [...links].map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+  const sections = [...links]
+    .filter((l) => !l.dataset.openTab) // "Suporte" abre uma aba dentro de Soluções
+    .map((l) => document.querySelector(l.getAttribute("href")))
+    .filter(Boolean);
   const updateActive = () => {
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     const line = window.scrollY + window.innerHeight / 3;
     let current = sections[0];
     sections.forEach((s) => { if (s.offsetTop <= line) current = s; });
     if (atBottom) current = sections[sections.length - 1];
-    links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${current.id}`));
+    links.forEach((l) => l.classList.toggle("is-active", !l.dataset.openTab && l.getAttribute("href") === `#${current.id}`));
   };
   updateActive();
   window.addEventListener("scroll", updateActive, { passive: true });
@@ -84,62 +87,78 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroWave();
   initAreaTabs();
   initCarousel();
-  initPortfolio();
+  initLicenses();
 });
 
 /* =========================================================
-   Portfólio – filtros e luz que segue o mouse
+   Soluções – licenças que aparecem ao passar o mouse pela foto
    ========================================================= */
-function initPortfolio() {
-  const products = [...document.querySelectorAll(".product")];
-  const filters = [...document.querySelectorAll(".filter")];
-  if (!products.length) return;
+function initLicenses() {
+  const stage = document.getElementById("licStage");
+  const items = [...document.querySelectorAll("#licList .lic-item")];
+  if (!stage || !items.length) return;
 
-  // Contagem de itens em cada filtro
-  filters.forEach((btn) => {
-    const cat = btn.dataset.filter;
-    const n = cat === "todos" ? products.length : products.filter((p) => p.dataset.category === cat).length;
-    btn.querySelector(".filter__count").textContent = n;
-  });
+  const card = document.getElementById("licCard");
+  const logo = document.getElementById("licLogo");
+  const tag = document.getElementById("licTag");
+  const name = document.getElementById("licName");
+  const text = document.getElementById("licText");
+  const laptop = document.getElementById("laptop");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const apply = (cat) => {
-    let i = 0;
-    products.forEach((p) => {
-      const show = cat === "todos" || p.dataset.category === cat;
-      p.classList.toggle("is-hidden", !show);
-      if (show) {
-        // Reinicia a animação de entrada, em sequência
-        p.style.setProperty("--i", i++);
-        p.style.animation = "none";
-        void p.offsetWidth;
-        p.style.animation = "";
-      }
-    });
+  let current = -1;
+  let swapTimer = null;
+  let previous = -1;
+  const show = (i, forcedDir) => {
+    if (i === current) return;
+    current = i;
+    const item = items[i];
+    items.forEach((el, k) => el.classList.toggle("is-active", k === i));
+
+    const fill = () => {
+      logo.src = item.dataset.logo;
+      tag.textContent = item.dataset.tag;
+      name.textContent = item.textContent.trim();
+      text.textContent = item.dataset.text;
+    };
+
+    // A licença desliza pela tela do notebook (na direção do movimento)
+    clearTimeout(swapTimer);
+    if (reduceMotion || previous < 0 || !card.animate) { fill(); previous = i; return; }
+    const dir = forcedDir || (i > previous ? 1 : -1);
+    previous = i;
+    card.getAnimations().forEach((a) => a.cancel());
+    card.animate(
+      [{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-40 * dir}%)`, opacity: 0 }],
+      { duration: 180, easing: "ease-in", fill: "forwards" }
+    );
+    swapTimer = setTimeout(() => {
+      fill();
+      card.getAnimations().forEach((a) => a.cancel());
+      card.animate(
+        [{ transform: `translateX(${40 * dir}%)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }],
+        { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+      );
+    }, 170);
   };
 
-  filters.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filters.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      apply(btn.dataset.filter);
-    });
+  // Clique: setas ou o próprio notebook passam a licença
+  const next = () => show((current + 1) % items.length, 1);
+  const prev = () => show((current - 1 + items.length) % items.length, -1);
+  laptop.addEventListener("click", next);
+  document.getElementById("licNext").addEventListener("click", next);
+  document.getElementById("licPrev").addEventListener("click", prev);
+
+  // Lista ao lado: clicar escolhe a licença
+  items.forEach((item, i) => {
+    item.addEventListener("click", () => show(i));
   });
 
-  products.forEach((p, i) => {
-    p.style.setProperty("--i", i);
-    p.addEventListener("pointermove", (e) => {
-      const r = p.getBoundingClientRect();
-      p.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      p.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
+  show(0);
 }
 
 /* =========================================================
-   Soluções – abas com imagem
+   Soluções – abas
    ========================================================= */
 function initAreaTabs() {
   const tabs = [...document.querySelectorAll(".area-tab")];
@@ -156,9 +175,20 @@ function initAreaTabs() {
       panel.hidden = !on;
     });
     if (focus) tab.focus();
-    // No celular, mantém a aba escolhida visível na faixa rolável
-    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    // No celular, mantém a aba escolhida visível na faixa rolável (sem mexer na rolagem da página)
+    const strip = tab.parentElement;
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({ left: tab.offsetLeft - 20, behavior: "smooth" });
+    }
   };
+
+  // Links que abrem uma aba direto (ex.: "Suporte" no menu)
+  document.querySelectorAll("[data-open-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const tab = document.getElementById(`tab-${link.dataset.openTab}`);
+      if (tab) activate(tab);
+    });
+  });
 
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => activate(tab));
@@ -231,7 +261,7 @@ function initCarousel() {
 
 /* =========================================================
    Hero – malha de pontos em onda que reage ao mouse
-   Mistura dois tons: índigo (cor principal) e azul-claro.
+   Usa tons do azul principal (#3e4095).
    ========================================================= */
 function initHeroWave() {
   const canvas = document.getElementById("heroCanvas");
@@ -241,8 +271,8 @@ function initHeroWave() {
   const ctx = canvas.getContext("2d");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const TONE_A = "111, 115, 232"; // índigo claro (derivado de #3e4095)
-  const TONE_B = "56, 182, 255";  // azul-claro
+  const TONE_A = "62, 64, 149";   // azul principal (#3e4095)
+  const TONE_B = "140, 143, 230"; // tom claro do mesmo azul
 
   const COLS = 64;
   const ROWS = 34;
@@ -262,6 +292,7 @@ function initHeroWave() {
   const sx = new Float32Array(COLS * ROWS);
   const sy = new Float32Array(COLS * ROWS);
   const glow = new Float32Array(COLS * ROWS);
+  const lift = new Float32Array(COLS * ROWS); // altura de cada ponto (para colorir a bolha)
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -315,16 +346,36 @@ function initHeroWave() {
         sx[i] = px;
         sy[i] = py;
         glow[i] = g;
+        lift[i] = y + g * 0.55;
       }
     }
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
     ctx.strokeStyle = gradient;
     ctx.fillStyle = gradient;
     ctx.lineWidth = 0.7;
+
+    // Cor na bolha: preenche cada quadrado da malha, mais forte onde a onda sobe
+    for (let r = 0; r < ROWS - 1; r++) {
+      const depth = 1 - r / (ROWS - 1);
+      for (let c = 0; c < COLS - 1; c++) {
+        const a = r * COLS + c, b = a + 1, d = a + COLS, e = d + 1;
+        const hgt = (lift[a] + lift[b] + lift[d] + lift[e]) / 4;
+        const k = Math.min(1, Math.max(0, (hgt + 0.08) / 0.45));
+        if (k < 0.02) continue;
+        ctx.globalAlpha = k * (0.3 + depth * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(sx[a], sy[a]);
+        ctx.lineTo(sx[b], sy[b]);
+        ctx.lineTo(sx[e], sy[e]);
+        ctx.lineTo(sx[d], sy[d]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
 
     // Linhas horizontais (uma por fileira, mais fracas ao fundo)
     for (let r = 0; r < ROWS; r++) {

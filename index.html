@@ -41,8 +41,8 @@
         <ul class="nav__list">
           <li><a href="#inicio" class="nav__link">Início</a></li>
           <li><a href="#solucoes" class="nav__link">Soluções</a></li>
-          <li><a href="#portfolio" class="nav__link">Portfólio</a></li>
-          <li><a href="#suporte" class="nav__link">Suporte</a></li>
+          <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
+          <li><a href="#solucoes" class="nav__link" data-open-tab="suporte">Suporte</a></li>
           <li><a href="#parceiros" class="nav__link">Parceiros</a></li>
           <li><a href="#sobre" class="nav__link">Sobre</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
@@ -69,7 +69,7 @@
                 Solicite uma cotação
                 <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a href="#solucoes" class="btn btn--ghost">Conheça as soluções</a>
+              <a href="#solucoes" class="btn btn--outline">Conheça as soluções</a>
             </div>
           </div>
         </div>
@@ -112,42 +112,190 @@
           </div>
 
           <div class="areas__panels">
+            <!-- Software e Licenciamento: passe o mouse pela foto para ver cada licença -->
             <article class="area-panel is-active" role="tabpanel" id="panel-software" aria-labelledby="tab-software">
-              <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=70"
-                   alt="Notebook aberto sobre a mesa com tela colorida" loading="lazy">
-              <div class="area-panel__body">
-                <span class="pill">Software e Licenciamento</span>
-                <p>Licenças originais Adobe e Microsoft, com orientação na escolha do plano certo para a sua equipe.</p>
+              <div class="area-panel__media lic-stage" id="licStage">
+                <button class="lic-arrow lic-arrow--prev" id="licPrev" type="button" aria-label="Licença anterior">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <button class="lic-arrow lic-arrow--next" id="licNext" type="button" aria-label="Próxima licença">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+
+                <!-- Notebook aberto flutuando; a licença aparece na tela -->
+                <div class="laptop" id="laptop">
+                  <div class="laptop__float">
+                    <div class="laptop__lid">
+                      <div class="laptop__screen">
+                        <div class="laptop__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <div class="lic-screen" id="licCard" aria-live="polite">
+                          <span class="lic-screen__logo"><img id="licLogo" src="img/portfolio/creative-cloud.svg" alt="" width="72" height="72"></span>
+                          <span class="lic-screen__tag" id="licTag">Adobe</span>
+                          <strong class="lic-screen__name" id="licName">Adobe Creative Cloud</strong>
+                          <p class="lic-screen__text" id="licText">Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="laptop__base" aria-hidden="true"><span></span></div>
+                  </div>
+                  <div class="laptop__shadow" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="area-panel__side">
+                <span class="pill pill--soft">Software e Licenciamento</span>
+                <h3 class="area-panel__title">Licenças disponíveis</h3>
+                <p class="area-panel__text">Licenças originais Adobe e Microsoft, com orientação na escolha do plano certo. Clique nas setas, no notebook ou em uma licença da lista para conhecer cada uma.</p>
+                <ul class="lic-list" id="licList">
+                  <li><button class="lic-item is-active" data-logo="img/portfolio/creative-cloud.svg" data-tag="Adobe" data-text="Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura."><img src="img/portfolio/creative-cloud.svg" alt="" width="20" height="20">Adobe Creative Cloud</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/acrobat.svg" data-tag="Adobe" data-text="Crie, edite, converta, assine e proteja documentos PDF."><img src="img/portfolio/acrobat.svg" alt="" width="20" height="20">Adobe Acrobat Pro</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/acrobat.svg" data-tag="Adobe" data-text="Assinatura eletrônica de documentos, com acompanhamento de cada etapa."><img src="img/portfolio/acrobat.svg" alt="" width="20" height="20">Adobe Acrobat Sign</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/microsoft-365.svg" data-tag="Microsoft" data-text="Word, Excel, PowerPoint, Outlook e Teams, com e-mail corporativo e arquivos na nuvem."><img src="img/portfolio/microsoft-365.svg" alt="" width="20" height="20">Microsoft 365</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/windows-11.svg" data-tag="Microsoft" data-text="Sistema operacional para as estações de trabalho da sua empresa."><img src="img/portfolio/windows-11.svg" alt="" width="20" height="20">Windows 11 Pro</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/windows-server.svg" data-tag="Microsoft" data-text="Licenças de servidor e de acesso (CAL) para a sua infraestrutura."><img src="img/portfolio/windows-server.svg" alt="" width="20" height="20">Windows Server</button></li>
+                  <li><button class="lic-item" data-logo="img/portfolio/sql-server.svg" data-tag="Microsoft" data-text="Banco de dados para os sistemas e aplicações da sua organização."><img src="img/portfolio/sql-server.svg" alt="" width="20" height="20">SQL Server</button></li>
+                </ul>
                 <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
-            <article class="area-panel" role="tabpanel" id="panel-suporte" aria-labelledby="tab-suporte" hidden>
-              <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=70"
-                   alt="Profissionais trabalhando juntos em computadores em um escritório" loading="lazy">
-              <div class="area-panel__body">
-                <span class="pill">Suporte Técnico</span>
-                <p>Atendimento por prioridade, com metas de tempo para o primeiro contato.</p>
-                <a href="#suporte" class="area-panel__link">Ver prazos de atendimento <span aria-hidden="true">→</span></a>
+            <!-- Suporte Técnico: o que é SLA, prazos e suporte pré e pós-venda -->
+            <article class="area-panel area-panel--support" role="tabpanel" id="panel-suporte" aria-labelledby="tab-suporte" hidden>
+
+              <!-- O que é SLA -->
+              <div class="sla-explain">
+                <span class="pill pill--soft">O que é SLA?</span>
+                <h3 class="area-panel__title">Acordo de Nível de Serviço</h3>
+                <p class="area-panel__text">SLA é o compromisso de atendimento entre a TECNET e o seu negócio: define o que é atendido, com qual prioridade e em quanto tempo.</p>
+
+                <ul class="sla-pillars">
+                  <li class="sla-pillar sla-pillar--s">
+                    <span class="sla-pillar__letter"><b>S</b></span>
+                    <div class="sla-pillar__body">
+                      <strong>Service</strong>
+                      <span class="sla-pillar__pt">Serviço</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
+                      <p>O que está coberto: dúvidas, falhas e solicitações sobre as soluções contratadas.</p>
+                    </div>
+                  </li>
+                  <li class="sla-pillar sla-pillar--l">
+                    <span class="sla-pillar__letter"><b>L</b></span>
+                    <div class="sla-pillar__body">
+                      <strong>Level</strong>
+                      <span class="sla-pillar__pt">Nível</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V12M22 20V5"/></svg>
+                      <p>A prioridade do chamado, definida pelo impacto na sua operação.</p>
+                    </div>
+                  </li>
+                  <li class="sla-pillar sla-pillar--a">
+                    <span class="sla-pillar__letter"><b>A</b></span>
+                    <div class="sla-pillar__body">
+                      <strong>Agreement</strong>
+                      <span class="sla-pillar__pt">Acordo</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12l2 2 4-4M9 17h6"/></svg>
+                      <p>O prazo combinado para o primeiro atendimento em cada nível.</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <ol class="sla-flow">
+                  <li><span>1</span>Você abre o chamado por e-mail ou WhatsApp</li>
+                  <li><span>2</span>Classificamos a prioridade pelo impacto</li>
+                  <li><span>3</span>Primeiro atendimento dentro do prazo</li>
+                </ol>
+              </div>
+
+              <!-- Prazos por prioridade -->
+              <div class="area-panel__side">
+                <span class="pill pill--soft">Prazos de atendimento</span>
+                <h3 class="area-panel__title">Tempo máximo para o primeiro atendimento</h3>
+                <!-- Confirmar com a equipe se os prazos contam em horário comercial: [PREENCHER] -->
+                <p class="area-panel__text">Quanto maior o impacto no seu negócio, mais rápido é o atendimento.</p>
+                <ul class="sla-list" aria-label="Tempo máximo para o primeiro atendimento por prioridade">
+                  <li class="sla-row sla-row--top" style="--fill: 17%;">
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 1"></i>Muito alta<small>Falhas críticas que param a operação</small></span>
+                    <span class="sla-row__bar" aria-hidden="true"><span></span></span>
+                    <span class="sla-row__time">até 2h</span>
+                  </li>
+                  <li class="sla-row" style="--fill: 33%;">
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.8"></i>Alta<small>Problemas que afetam a produtividade</small></span>
+                    <span class="sla-row__bar" aria-hidden="true"><span></span></span>
+                    <span class="sla-row__time">até 4h</span>
+                  </li>
+                  <li class="sla-row" style="--fill: 50%;">
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.6"></i>Média<small>Inconvenientes sem grande impacto</small></span>
+                    <span class="sla-row__bar" aria-hidden="true"><span></span></span>
+                    <span class="sla-row__time">até 6h</span>
+                  </li>
+                  <li class="sla-row" style="--fill: 67%;">
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.4"></i>Baixa<small>Melhorias e pequenas correções</small></span>
+                    <span class="sla-row__bar" aria-hidden="true"><span></span></span>
+                    <span class="sla-row__time">até 8h</span>
+                  </li>
+                  <li class="sla-row" style="--fill: 100%;">
+                    <!-- Confirmar descrição com a equipe de suporte: [PREENCHER] -->
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.25"></i>Demais<small>Outras solicitações</small></span>
+                    <span class="sla-row__bar" aria-hidden="true"><span></span></span>
+                    <span class="sla-row__time">até 12h</span>
+                  </li>
+                </ul>
+                <p class="area-panel__note">Para abrir um chamado, escreva para <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a> ou fale pelo WhatsApp.</p>
+                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Fale com o suporte <span aria-hidden="true">→</span></a>
+              </div>
+
+              <!-- Suporte pré e pós-venda -->
+              <div class="sales-support">
+                <div class="sales-card">
+                  <span class="sales-card__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 11h6M11 8v6"/></svg>
+                  </span>
+                  <span class="sales-card__tag">Antes da compra</span>
+                  <h4 class="sales-card__title">Suporte pré-venda</h4>
+                  <ul class="sales-card__list">
+                    <li>Entendemos a necessidade da sua equipe</li>
+                    <li>Indicamos o licenciamento certo para cada uso</li>
+                    <li>Tiramos dúvidas técnicas sobre os produtos</li>
+                    <li>Preparamos a proposta, inclusive para órgãos públicos</li>
+                  </ul>
+                </div>
+                <div class="sales-card sales-card--dark">
+                  <span class="sales-card__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                  </span>
+                  <span class="sales-card__tag">Depois da compra</span>
+                  <h4 class="sales-card__title">Suporte pós-venda</h4>
+                  <ul class="sales-card__list">
+                    <li>Orientação na ativação e no uso das licenças</li>
+                    <li>Chamados atendidos conforme os prazos do SLA</li>
+                    <li>Acompanhamento de renovações e novas licenças</li>
+                    <li>Um canal direto: <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a></li>
+                  </ul>
+                </div>
               </div>
             </article>
 
             <article class="area-panel" role="tabpanel" id="panel-governo" aria-labelledby="tab-governo" hidden>
-              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=70"
-                   alt="Mesa com documentos, gráficos e notebook durante uma análise de proposta" loading="lazy">
-              <div class="area-panel__body">
-                <span class="pill">Governo</span>
-                <p>Atendimento a órgãos públicos, com documentação e propostas preparadas para cada processo.</p>
+              <div class="area-panel__media">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=70"
+                     alt="Mesa com documentos, gráficos e notebook durante uma análise de proposta" loading="lazy">
+              </div>
+              <div class="area-panel__side">
+                <span class="pill pill--soft">Governo</span>
+                <h3 class="area-panel__title">Atendimento ao setor público</h3>
+                <p class="area-panel__text">Atendimento a órgãos públicos, com documentação e propostas preparadas para cada processo.</p>
                 <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
             <article class="area-panel" role="tabpanel" id="panel-educacional" aria-labelledby="tab-educacional" hidden>
-              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=70"
-                   alt="Estudantes em sala de aula usando notebooks" loading="lazy">
-              <div class="area-panel__body">
-                <span class="pill">Educacional</span>
-                <p>Licenças de software para instituições do setor educacional.</p>
+              <div class="area-panel__media">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=70"
+                     alt="Estudantes em sala de aula usando notebooks" loading="lazy">
+              </div>
+              <div class="area-panel__side">
+                <span class="pill pill--soft">Educacional</span>
+                <h3 class="area-panel__title">Tecnologia para a educação</h3>
+                <p class="area-panel__text">Licenças de software para instituições do setor educacional.</p>
                 <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
               </div>
             </article>
@@ -156,170 +304,84 @@
       </div>
     </section>
 
-    <!-- ===== Portfólio ===== -->
-    <section class="section portfolio" id="portfolio">
+    <!-- ===== Como funciona ===== -->
+    <section class="section steps-section" id="como-funciona">
       <div class="container">
-        <header class="section__header section__header--split reveal">
-          <div>
-            <span class="eyebrow eyebrow--light">Portfólio</span>
-            <h2 class="section__title">O que você encontra <span class="text-gradient">na TECNET</span></h2>
-            <p class="section__lead">Softwares originais Adobe e Microsoft para cada etapa do trabalho da sua equipe.</p>
-          </div>
-          <div class="filters" role="group" aria-label="Filtrar portfólio">
-            <button class="filter is-active" data-filter="todos" aria-pressed="true">Todos <span class="filter__count"></span></button>
-            <button class="filter" data-filter="adobe" aria-pressed="false">Adobe <span class="filter__count"></span></button>
-            <button class="filter" data-filter="microsoft" aria-pressed="false">Microsoft <span class="filter__count"></span></button>
-          </div>
+        <header class="section__header reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2 class="section__title">Do pedido à <span class="text-gradient">licença ativa</span></h2>
+          <p class="section__lead">Um caminho simples, com a mesma equipe acompanhando você do primeiro contato ao suporte.</p>
         </header>
 
-        <!-- Revisar a lista de produtos com a equipe comercial: [PREENCHER] -->
-        <ul class="products reveal" id="products">
-          <li class="product" data-category="adobe">
-            <span class="product__logo"><img src="img/portfolio/creative-cloud.svg" alt="Logo do Adobe Creative Cloud" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Adobe</span>
-            <h3 class="product__title">Adobe Creative Cloud</h3>
-            <p class="product__text">Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+        <ol class="steps reveal" id="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <span class="step__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+            </span>
+            <h3 class="step__title">Conte o que precisa</h3>
+            <p class="step__text">Fale com a gente pelo WhatsApp ou e-mail: quais softwares, quantos usuários e para que tipo de uso.</p>
           </li>
-
-          <li class="product" data-category="adobe">
-            <span class="product__logo"><img src="img/portfolio/acrobat.svg" alt="Logo do Adobe Acrobat Pro" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Adobe</span>
-            <h3 class="product__title">Adobe Acrobat Pro</h3>
-            <p class="product__text">Crie, edite, converta, assine e proteja documentos PDF.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          <li class="step">
+            <span class="step__num">02</span>
+            <span class="step__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            </span>
+            <h3 class="step__title">Receba a proposta</h3>
+            <p class="step__text">Indicamos o plano e o tipo de licença certos para o seu caso. Para órgãos públicos, com a documentação do processo.</p>
           </li>
-
-          <li class="product" data-category="adobe">
-            <span class="product__logo"><img src="img/portfolio/acrobat.svg" alt="Logo do Adobe Acrobat" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Adobe</span>
-            <h3 class="product__title">Adobe Acrobat Sign</h3>
-            <p class="product__text">Assinatura eletrônica de documentos, com acompanhamento de cada etapa.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
+          <li class="step">
+            <span class="step__num">03</span>
+            <span class="step__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
+            </span>
+            <h3 class="step__title">Licenças originais</h3>
+            <p class="step__text">Com a proposta aprovada, entregamos as licenças originais Adobe e Microsoft para sua equipe começar a usar.</p>
           </li>
-
-          <li class="product" data-category="microsoft">
-            <span class="product__logo"><img src="img/portfolio/microsoft-365.svg" alt="Logo do Microsoft 365" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Microsoft</span>
-            <h3 class="product__title">Microsoft 365</h3>
-            <p class="product__text">Word, Excel, PowerPoint, Outlook e Teams, com e-mail corporativo e arquivos na nuvem.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
-          </li>
-
-          <li class="product" data-category="microsoft">
-            <span class="product__logo"><img src="img/portfolio/windows-11.svg" alt="Logo do Windows 11" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Microsoft</span>
-            <h3 class="product__title">Windows 11 Pro</h3>
-            <p class="product__text">Sistema operacional para as estações de trabalho da sua empresa.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
-          </li>
-
-          <li class="product" data-category="microsoft">
-            <span class="product__logo"><img src="img/portfolio/windows-server.svg" alt="Ícone do Windows Server" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Microsoft</span>
-            <h3 class="product__title">Windows Server</h3>
-            <p class="product__text">Licenças de servidor e de acesso (CAL) para a sua infraestrutura.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
-          </li>
-
-          <li class="product" data-category="microsoft">
-            <span class="product__logo"><img src="img/portfolio/sql-server.svg" alt="Logo do SQL Server" width="44" height="44" loading="lazy"></span>
-            <span class="product__tag">Microsoft</span>
-            <h3 class="product__title">SQL Server</h3>
-            <p class="product__text">Banco de dados para os sistemas e aplicações da sua organização.</p>
-            <a href="#contato" class="product__link js-whatsapp" target="_blank" rel="noopener">Cotar <span aria-hidden="true">→</span></a>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Suporte técnico ===== -->
-    <section class="section support" id="suporte">
-      <div class="container">
-        <header class="section__header section__header--split reveal">
-          <div>
-            <span class="eyebrow">Suporte técnico</span>
-            <h2 class="section__title">Prazos de atendimento</h2>
-            <p class="section__lead">
-              Fazemos o possível para atender a sua demanda o quanto antes. Estas são as nossas metas
-              de tempo para o primeiro atendimento, de acordo com a prioridade.
-            </p>
-          </div>
-          <a href="#contato" class="btn btn--primary js-whatsapp" target="_blank" rel="noopener">
-            Fale com o suporte
-            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </header>
-
-        <ol class="sla reveal" aria-label="Metas de tempo para o primeiro atendimento">
-          <li class="sla__card" data-level="5" style="--fill: 17%;">
-            <div class="sla__top">
-              <span class="sla__priority">Muito alta</span>
-              <span class="sla__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="sla__time"><small>até</small> 2h</p>
-            <div class="sla__bar" aria-hidden="true"><span></span></div>
-            <p class="sla__text">Problemas críticos que afetam a operação do negócio, como falhas de servidor, interrupções de rede ou problemas de segurança que exigem atenção imediata.</p>
-          </li>
-
-          <li class="sla__card" data-level="4" style="--fill: 33%;">
-            <div class="sla__top">
-              <span class="sla__priority">Alta</span>
-              <span class="sla__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="sla__time"><small>até</small> 4h</p>
-            <div class="sla__bar" aria-hidden="true"><span></span></div>
-            <p class="sla__text">Problemas que afetam a produtividade, mas não interrompem totalmente a operação, como falhas em aplicativos importantes ou problemas de desempenho.</p>
-          </li>
-
-          <li class="sla__card" data-level="3" style="--fill: 50%;">
-            <div class="sla__top">
-              <span class="sla__priority">Média</span>
-              <span class="sla__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="sla__time"><small>até</small> 6h</p>
-            <div class="sla__bar" aria-hidden="true"><span></span></div>
-            <p class="sla__text">Problemas que causam inconvenientes, mas não afetam significativamente a operação, como erros em aplicativos não críticos ou dúvidas de suporte.</p>
-          </li>
-
-          <li class="sla__card" data-level="2" style="--fill: 67%;">
-            <div class="sla__top">
-              <span class="sla__priority">Baixa</span>
-              <span class="sla__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="sla__time"><small>até</small> 8h</p>
-            <div class="sla__bar" aria-hidden="true"><span></span></div>
-            <p class="sla__text">Solicitações de melhorias, atualizações ou problemas menores sem impacto imediato na operação, como sugestões ou pequenas correções.</p>
-          </li>
-
-          <li class="sla__card" data-level="1" style="--fill: 100%;">
-            <div class="sla__top">
-              <span class="sla__priority">Demais</span>
-              <span class="sla__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="sla__time"><small>até</small> 12h</p>
-            <div class="sla__bar" aria-hidden="true"><span></span></div>
-            <!-- Confirmar descrição com a equipe de suporte: [PREENCHER] -->
-            <p class="sla__text">Demais solicitações que não se encaixam nas prioridades acima.</p>
+          <li class="step">
+            <span class="step__num">04</span>
+            <span class="step__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
+            </span>
+            <h3 class="step__title">Suporte contínuo</h3>
+            <p class="step__text">Depois da compra, o suporte técnico acompanha sua equipe, com prazos de atendimento por prioridade.</p>
+            <a href="#solucoes" class="step__link" data-open-tab="suporte">Ver prazos de atendimento <span aria-hidden="true">→</span></a>
           </li>
         </ol>
-
-        <p class="sla__note reveal">
-          Os prazos se referem ao primeiro atendimento. Para abrir um chamado, escreva para
-          <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a> ou fale pelo WhatsApp.
-        </p>
       </div>
     </section>
 
     <!-- ===== Parceiros ===== -->
-    <section class="partners" id="parceiros">
-      <div class="container">
-        <p class="partners__tagline reveal">Revenda oficial autorizada</p>
+    <section class="section partners" id="parceiros">
+      <div class="container partners__inner">
+        <div class="partners__intro reveal">
+          <span class="eyebrow">Parceiros</span>
+          <h2 class="section__title">Revenda oficial e <span class="text-gradient">autorizada</span></h2>
+          <p class="section__lead">Trabalhamos com os fabricantes que a sua equipe já usa no dia a dia, com licenças originais e atendimento de quem conhece cada produto.</p>
+          <ul class="partners__checks">
+            <li>Licenças 100% originais</li>
+            <li>Atendimento especializado</li>
+            <li>Empresas, governo e educação</li>
+          </ul>
+        </div>
+
         <ul class="partners__list reveal" aria-label="Fabricantes parceiros">
-          <!-- Substituir por logos oficiais quando disponíveis: [PREENCHER] -->
-          <li class="partner partner--adobe">Adobe</li>
-          <li class="partner partner--microsoft">Microsoft</li>
+          <li class="partner">
+            <span class="partner__badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+              Revenda autorizada
+            </span>
+            <img class="partner__logo" src="img/parceiros/adobe.svg" alt="Adobe" width="190" height="50" loading="lazy">
+            <p class="partner__products">Creative Cloud · Acrobat Pro · Acrobat Sign</p>
+          </li>
+          <li class="partner">
+            <span class="partner__badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+              Revenda autorizada
+            </span>
+            <img class="partner__logo" src="img/parceiros/microsoft.svg" alt="Microsoft" width="220" height="47" loading="lazy">
+            <p class="partner__products">Microsoft 365 · Windows · Windows Server · SQL Server</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -410,7 +472,7 @@
   <footer class="footer" id="contato">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <a href="#inicio" class="brand brand--light" aria-label="TECNET – voltar ao início">
+        <a href="#inicio" class="brand" aria-label="TECNET – voltar ao início">
           <img class="brand__mark" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
           <span class="brand__name">TEC<span class="brand__accent">NET</span></span>
         </a>
