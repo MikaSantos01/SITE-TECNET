@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Ícone genérico (não é a marca CorelDRAW). Substituir pelo logo oficial do kit de parceiro. -->
+  <rect width="48" height="48" rx="12" fill="#1a1a1a"/>
+  <path d="M24 9l9 14-9 16-9-16z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="24" cy="25" r="3" fill="#7bc142"/>
+  <path d="M24 9v13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
