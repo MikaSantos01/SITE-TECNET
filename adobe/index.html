@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem("tecnet-tema")==="escuro")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="../css/style.css">
   <script type="module" src="../js/main.js"></script>
 </head>
@@ -36,6 +37,14 @@
         <img class="brand__mark" src="../img/logo.svg" alt="" width="40" height="40" decoding="async">
         <span class="brand__name" aria-hidden="true">TEC<span class="brand__accent">NET</span></span>
       </a>
+
+      <!-- Tema: sol = claro (padrão), lua = escuro. js/modulos/tema.js -->
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Modo escuro" title="Alternar entre modo claro e escuro">
+        <span class="theme-toggle__knob" aria-hidden="true">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.6 7.6 0 019.4 4.5a7.9 7.9 0 1010.1 10.1z"/><path class="theme-toggle__star" d="M16.6 3.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/><path class="theme-toggle__star" d="M20.4 8.4l.35.9.9.35-.9.35-.35.9-.35-.9-.9-.35.9-.35z"/></svg>
+        </span>
+      </button>
 
       <a href="#contato" class="btn btn--primary btn--sm header__cta" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
 

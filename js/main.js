@@ -6,6 +6,7 @@ import { SELOS } from './selos.js';
 import { $, asset, esc } from './modulos/util.js';
 import { initInterface } from './modulos/interface.js';
 import { initHero } from './modulos/hero.js';
+import { initTema } from './modulos/tema.js';
 import { initMapa } from './modulos/mapa.js';
 import { initProdutos } from './modulos/produtos-ui.js';
 import { initFormulario } from './modulos/formulario.js';
@@ -29,6 +30,7 @@ function initSelos() {
 }
 
 capturarUtms();
+initTema();
 initInterface();
 initHero();
 initMapa();

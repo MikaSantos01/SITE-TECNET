@@ -29,6 +29,7 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 - **ES modules.** `js/main.js` importa módulos de `js/modulos/`. Por isso o site **precisa de um servidor HTTP**: abrir o `index.html` direto (file://) não funciona.
 - **Lenovo e HP voltaram.** O Site A tinha removido as duas marcas, mas o pedido inclui as duas na faixa de parceiros e nos selos. No formulário elas aparecem como linhas de equipamento (notebooks, desktops etc.).
 - **Hero nova:** saíram a foto e a rede de partículas. No lugar, um painel ilustrativo de licenças com cartões flutuantes (2h, +30 mil, PE · SP), em HTML e CSS. Interação leve: as camadas seguem o mouse em poucos pixels, um brilho acompanha o cursor e a linha em destaque troca a cada 2,8 s. Nada disso roda com "reduzir movimento", em telas de toque ou com a hero fora da tela. Sem foto, o maior elemento da primeira tela passa a ser o título, o que ajuda o carregamento.
+- **Modo escuro:** o site sempre abre no claro. O botão de sol e lua no cabeçalho troca para o escuro, e a escolha fica salva no navegador (`localStorage`, chave `tecnet-tema`). Um script curto no `<head>` aplica o tema salvo antes da página aparecer, para não piscar. O escuro só redefine papéis de cor (`--surface`, `--tint`, `--accent`, `--title` etc.) em `[data-theme="dark"]`, mais alguns ajustes por componente no mesmo arquivo. Fundos em duas profundidades, como no Site B: seções em `#0e1029`/`#121433`, faixas de números e rodapé em `--night-950`.
 - **Retirados:** o carrossel "bento" de diferenciais do Site A e o "Como funciona" escuro, para deixar o escuro só nas faixas de respiro.
 - **Telefone de PE** mudou de (81) 4108-0823 para (81) 3541-4912, conforme o pedido.
 - **CNPJ alfanumérico.** A validação aceita o formato novo da Receita (IN RFB 2.229/2024, emitido desde julho de 2026), além do numérico. A BrasilAPI só é consultada para CNPJ numérico.
@@ -48,6 +49,17 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 | `--wa-500` (ícone flutuante) sobre branco | 3,49:1 | 3:1 (não texto) |
 | `--line-strong` (borda dos campos) sobre branco | 3,30:1 | 3:1 (não texto) |
 | `--danger` / `--success` sobre branco | 6,57:1 / 5,69:1 | 4,5:1 |
+
+Modo escuro:
+
+| Par | Contraste | Mínimo |
+|---|---|---|
+| `--title` / `--text` sobre o fundo | 16,79:1 / 12,37:1 | 4,5:1 |
+| `--muted` sobre fundo / cartão | 8,10:1 / 7,21:1 | 4,5:1 |
+| `--accent` (`--brand-300`) sobre fundo / cartão | 6,39:1 / 5,69:1 | 4,5:1 |
+| `--line-strong` (borda dos campos) sobre cartão | 3,59:1 | 3:1 (não texto) |
+| `--success` sobre `--success-bg` | 7,27:1 | 4,5:1 |
+| `--danger` sobre cartão | 7,52:1 | 4,5:1 |
 
 ### Imagens
 
