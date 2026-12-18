@@ -382,7 +382,9 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 }
 /* Fundo: grade que some nas bordas, dois halos que derivam devagar e o brilho do mouse */
 .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__bg > span { position: absolute; }
+.hero__bg > span, .hero__bg > canvas { position: absolute; }
+.hero__stars { inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+[data-theme="dark"] .hero__stars { opacity: 1; }
 .hero__grid {
   inset: 0;
   background-image:
