@@ -62,7 +62,7 @@ function criarPainel() {
       <div class="drawer__panel">
         <span class="drawer__handle" aria-hidden="true"></span>
         <header class="drawer__head">
-          <span class="drawer__logo"><img src="${esc(asset(produto.logo))}" alt="" width="40" height="40"></span>
+          <span class="drawer__logo"><img src="${esc(asset(produto.logo))}" alt="" width="40" height="40" decoding="async"></span>
           <div>
             <span class="drawer__tag">${esc(nomeFabricante(produto.fabricante))}</span>
             <h2 class="drawer__title" id="drawerTitle">${esc(produto.nome)}</h2>
