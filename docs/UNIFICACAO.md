@@ -11,7 +11,7 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 |---|---|---|
 | Estrutura da home, tema claro, hero com rede de partículas | A | Canvas agora lê as cores das variáveis CSS |
 | Logo (marca + "TEC**NET**") | A | Arquivo único `img/logo.svg` (ver "Trocar a logo") |
-| Notebook de licenças em "Software e licenciamento" | A | Lista agora vem de `js/produtos.js` |
+| Notebook de licenças em "Software e licenciamento" | A | Reto (sem inclinação); troca só no clique, como no Site A; os detalhes saem da tela como holograma. Lista vem de `js/produtos.js` |
 | Suporte com SLA explicado, "Como funciona" | A | "Como funciona" ficou clara (era escura) |
 | Fotos de governo, educação e empresas | A | Recortadas e convertidas para WebP |
 | Escala de cor `--brand-50`…`--brand-900` | B | Todas as cores viraram variáveis em `:root` |
@@ -97,7 +97,8 @@ Servidor local: `powershell -ExecutionPolicy Bypass -File scripts/serve.ps1` →
 |---|---|
 | Home, Adobe, Microsoft e política em desktop | OK, sem erros no console |
 | Celular 360 px: menu, painel em bottom sheet, números, mapa, formulário | OK, sem rolagem horizontal |
-| Painel de produto: Enter abre, foco preso, Esc e clique fora fecham, foco volta ao item | OK |
+| Holograma da home: só o clique troca o produto (hover não muda nada), Esc e X fecham, foco volta ao item, "Solicitar cotação" pré-seleciona | OK (desktop e 360 px) |
+| Painel de produto (páginas Adobe e Microsoft): Enter abre, foco preso, Esc e clique fora fecham, foco volta ao item | OK |
 | "Solicitar cotação deste produto" fecha o painel, rola e pré-seleciona fabricante e produto | OK |
 | Envio vazio: erro em cada campo e foco no primeiro | OK |
 | CNPJ inválido (11.222.333/0001-00) | Erro exibido |

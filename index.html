@@ -134,11 +134,16 @@
           </div>
 
           <div class="areas__panels">
-            <!-- Software e licenciamento: lista vinda de js/produtos.js; clicar abre o painel de detalhes -->
+            <!-- Software e licenciamento: lista vinda de js/produtos.js; clicar projeta os detalhes do notebook como holograma -->
             <article class="area-panel is-active" role="tabpanel" id="panel-software" aria-labelledby="tab-software">
-              <div class="area-panel__media lic-stage" aria-hidden="true">
-                <!-- Notebook ilustrativo: mostra o produto em destaque na lista -->
-                <div class="laptop" id="laptop">
+              <div class="area-panel__media lic-stage" id="licStage">
+                <!-- Holograma com os detalhes do produto (preenchido por js/modulos/produtos-ui.js) -->
+                <section class="holo" id="licHolo" aria-labelledby="holoTitle" hidden>
+                  <div class="holo__panel" id="licHoloPanel"></div>
+                  <span class="holo__beam" aria-hidden="true"></span>
+                </section>
+                <!-- Notebook ilustrativo: mostra o produto escolhido na lista -->
+                <div class="laptop" id="laptop" aria-hidden="true">
                   <div class="laptop__float">
                     <div class="laptop__lid">
                       <div class="laptop__screen">
