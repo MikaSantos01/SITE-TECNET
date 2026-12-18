@@ -1,164 +1,176 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-base="">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TECNET | Revenda oficial Adobe e Microsoft</title>
-  <meta name="description" content="TECNET – Tecnet Corporation do Brasil. Desde 2014, revenda oficial Adobe e Microsoft. Licenças de software originais para empresas, governo e setor educacional em Pernambuco.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TECNET | Revenda oficial Microsoft, Adobe, CorelDRAW, Lenovo e HP</title>
+  <meta name="description" content="Desde 2014, a TECNET é revenda oficial Microsoft, Adobe, CorelDRAW, Lenovo e HP. Licenças originais, equipamentos e suporte para empresas, governo e educação em todo o Brasil.">
   <link rel="canonical" href="https://tecnetbr.com/">
+  <meta name="theme-color" content="#3e4095">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TECNET">
-  <meta property="og:title" content="TECNET | Revenda oficial Adobe e Microsoft">
-  <meta property="og:description" content="Licenças de software originais para empresas, governo e instituições de ensino. Desde 2014.">
+  <meta property="og:title" content="TECNET | Revenda oficial Microsoft, Adobe, CorelDRAW, Lenovo e HP">
+  <meta property="og:description" content="Licenças originais, equipamentos e suporte para empresas, governo e educação. Desde 2014.">
   <meta property="og:url" content="https://tecnetbr.com/">
-  <!-- og:image: [PREENCHER] imagem PNG ou JPG de 1200x630 para compartilhamento em redes sociais -->
+  <meta property="og:image" content="https://tecnetbr.com/img/og-tecnet.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/fotos/hero-1600.webp" type="image/webp" media="(min-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- ===== Header ===== -->
+  <!-- ===== Header (igual em todas as páginas; nas subpáginas os links levam "../") ===== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="brand" aria-label="TECNET – voltar ao início">
-        <img class="brand__mark" src="img/favicon.svg" alt="" width="40" height="40">
-        <span class="brand__name">TEC<span class="brand__accent">NET</span></span>
+      <a href="#inicio" class="brand" aria-label="TECNET – início">
+        <!-- LOGO: para trocar, substitua o arquivo img/logo.svg (veja docs/UNIFICACAO.md) -->
+        <img class="brand__mark" src="img/logo.svg" alt="" width="40" height="40">
+        <span class="brand__name" aria-hidden="true">TEC<span class="brand__accent">NET</span></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <a href="#contato" class="btn btn--primary btn--sm header__cta" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="nav" id="menu" aria-label="Menu principal">
         <ul class="nav__list">
-          <li><a href="#inicio" class="nav__link">Início</a></li>
           <li><a href="#solucoes" class="nav__link">Soluções</a></li>
-          <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
-          <li><a href="#solucoes" class="nav__link" data-open-tab="suporte">Suporte</a></li>
-          <li><a href="#parceiros" class="nav__link">Parceiros</a></li>
-          <li><a href="#sobre" class="nav__link">Sobre</a></li>
+          <li><a href="adobe/" class="nav__link">Adobe</a></li>
+          <li><a href="microsoft/" class="nav__link">Microsoft</a></li>
+          <li><a href="#governo" class="nav__link">Governo</a></li>
+          <li><a href="#suporte" class="nav__link">Suporte</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
         </ul>
-        <a href="#contato" class="btn btn--primary btn--sm js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação</a>
+        <a href="#contato" class="btn btn--primary btn--sm nav__cta" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ===== Hero ===== -->
+  <main id="conteudo">
+    <!-- ===== 1. Hero ===== -->
     <section class="hero" id="inicio">
       <div class="hero__card">
-        <!-- Malha de pontos animada (reage ao mouse) – desenhada em js/script.js -->
+        <picture class="hero__photo">
+          <source media="(min-width: 760px)" srcset="img/fotos/hero-1600.webp" type="image/webp">
+          <source srcset="img/fotos/hero-900.webp" type="image/webp">
+          <img src="img/fotos/hero-1600.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        </picture>
+        <!-- Rede de pontos animada (reage ao mouse) – js/modulos/hero.js -->
         <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
         <div class="container hero__inner">
-          <div class="hero__content reveal">
-            <span class="eyebrow eyebrow--light">Desde 2014</span>
-            <h1 class="hero__title">Tecnologia <span class="text-gradient">original</span> para sua empresa, órgão público ou instituição educacional.</h1>
-            <p class="hero__subtitle">Revenda oficial Adobe e Microsoft.</p>
+          <div class="hero__content">
+            <span class="eyebrow">Revenda oficial · Desde 2014</span>
+            <h1 class="hero__title">Tecnologia <span class="text-accent">original</span> para empresas, governo e educação.</h1>
+            <p class="hero__subtitle">Licenças Microsoft, Adobe e CorelDRAW, equipamentos Lenovo e HP e suporte técnico com prazos definidos, em todo o Brasil.</p>
             <div class="hero__actions">
-              <a href="#contato" class="btn btn--gradient js-whatsapp" target="_blank" rel="noopener">
-                Solicite uma cotação
+              <a href="#contato" class="btn btn--primary btn--lg" data-preencher='{"tipo":"cotacao"}'>
+                Solicitar cotação
                 <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a href="#solucoes" class="btn btn--outline">Conheça as soluções</a>
+              <a href="https://wa.me/551132302592" class="btn btn--whatsapp btn--lg js-whatsapp" target="_blank" rel="noopener">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="img/icones.svg#whatsapp"/></svg>
+                Falar no WhatsApp
+              </a>
             </div>
+            <ul class="hero__checks">
+              <li>Licenças 100% originais</li>
+              <li>Processos para órgãos públicos</li>
+              <li>Suporte com SLA</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Soluções ===== -->
+    <!-- ===== 2. Faixa de parceiros ===== -->
+    <section class="logos" aria-labelledby="logosTitle">
+      <div class="container logos__inner">
+        <h2 class="logos__title" id="logosTitle">Revenda oficial</h2>
+        <ul class="logos__list">
+          <li><img src="img/parceiros/microsoft.svg" alt="Microsoft" width="150" height="32"></li>
+          <li><img src="img/parceiros/adobe.svg" alt="Adobe" width="122" height="32"></li>
+          <li><span class="logos__word">CorelDRAW</span></li>
+          <li><span class="logos__word logos__word--caps">Lenovo</span></li>
+          <li><span class="logos__word">HP</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 3. Soluções: software e licenciamento + suporte ===== -->
     <section class="section" id="solucoes">
       <div class="container">
         <header class="section__header section__header--split reveal">
           <div>
             <span class="eyebrow">Soluções</span>
-            <h2 class="section__title">Áreas em que atuamos</h2>
-            <p class="section__lead">Do licenciamento ao suporte, atendemos cada tipo de cliente com uma equipe que conhece o processo de compra.</p>
+            <h2 class="section__title">Do licenciamento ao <span class="text-accent">suporte</span></h2>
+            <p class="section__lead">Escolha um produto para ver o que está incluso e as modalidades de licenciamento. A equipe TECNET ajuda a definir o plano certo para cada uso.</p>
           </div>
-          <a href="#contato" class="btn btn--primary js-whatsapp" target="_blank" rel="noopener">
-            Fale com um especialista
-            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </header>
 
         <div class="areas reveal">
           <div class="areas__tabs" role="tablist" aria-label="Áreas de atuação">
-            <button class="area-tab is-active" role="tab" id="tab-software" aria-selected="true" aria-controls="panel-software">
+            <button class="area-tab is-active" type="button" role="tab" id="tab-software" aria-selected="true" aria-controls="panel-software">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2M12 13h5"/></svg>
-              Software e Licenciamento
+              Software e licenciamento
             </button>
-            <button class="area-tab" role="tab" id="tab-suporte" aria-selected="false" aria-controls="panel-suporte" tabindex="-1">
+            <button class="area-tab" type="button" role="tab" id="suporte" aria-selected="false" aria-controls="panel-suporte" tabindex="-1">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
-              Suporte Técnico
+              Suporte técnico
             </button>
           </div>
 
           <div class="areas__panels">
-            <!-- Software e Licenciamento: passe o mouse pela foto para ver cada licença -->
+            <!-- Software e licenciamento: lista vinda de js/produtos.js; clicar abre o painel de detalhes -->
             <article class="area-panel is-active" role="tabpanel" id="panel-software" aria-labelledby="tab-software">
-              <div class="area-panel__media lic-stage" id="licStage">
-                <button class="lic-arrow lic-arrow--prev" id="licPrev" type="button" aria-label="Licença anterior">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-                </button>
-                <button class="lic-arrow lic-arrow--next" id="licNext" type="button" aria-label="Próxima licença">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                </button>
-
-                <!-- Notebook aberto flutuando; a licença aparece na tela -->
+              <div class="area-panel__media lic-stage" aria-hidden="true">
+                <!-- Notebook ilustrativo: mostra o produto em destaque na lista -->
                 <div class="laptop" id="laptop">
                   <div class="laptop__float">
                     <div class="laptop__lid">
                       <div class="laptop__screen">
-                        <div class="laptop__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                        <div class="lic-screen" id="licCard" aria-live="polite">
-                          <span class="lic-screen__logo"><img id="licLogo" src="img/portfolio/creative-cloud.svg" alt="" width="72" height="72"></span>
+                        <div class="laptop__bar"><i></i><i></i><i></i></div>
+                        <div class="lic-screen" id="licCard">
+                          <span class="lic-screen__logo"><img id="licLogo" src="img/portfolio/creative-cloud.svg" alt="" width="72" height="72" decoding="async"></span>
                           <span class="lic-screen__tag" id="licTag">Adobe</span>
                           <strong class="lic-screen__name" id="licName">Adobe Creative Cloud</strong>
                           <p class="lic-screen__text" id="licText">Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura.</p>
                         </div>
                       </div>
                     </div>
-                    <div class="laptop__base" aria-hidden="true"><span></span></div>
+                    <div class="laptop__base"><span></span></div>
                   </div>
-                  <div class="laptop__shadow" aria-hidden="true"></div>
+                  <div class="laptop__shadow"></div>
                 </div>
               </div>
 
               <div class="area-panel__side">
-                <span class="pill pill--soft">Software e Licenciamento</span>
-                <h3 class="area-panel__title">Licenças disponíveis</h3>
-                <p class="area-panel__text">Licenças originais Adobe e Microsoft, com orientação na escolha do plano certo. Clique nas setas, no notebook ou em uma licença da lista para conhecer cada uma.</p>
-                <ul class="lic-list" id="licList">
-                  <li><button class="lic-item is-active" data-logo="img/portfolio/creative-cloud.svg" data-tag="Adobe" data-text="Photoshop, Illustrator, Premiere Pro e outros apps de criação em uma única assinatura."><img src="img/portfolio/creative-cloud.svg" alt="" width="20" height="20">Adobe Creative Cloud</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/acrobat.svg" data-tag="Adobe" data-text="Crie, edite, converta, assine e proteja documentos PDF."><img src="img/portfolio/acrobat.svg" alt="" width="20" height="20">Adobe Acrobat Pro</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/acrobat.svg" data-tag="Adobe" data-text="Assinatura eletrônica de documentos, com acompanhamento de cada etapa."><img src="img/portfolio/acrobat.svg" alt="" width="20" height="20">Adobe Acrobat Sign</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/microsoft-365.svg" data-tag="Microsoft" data-text="Word, Excel, PowerPoint, Outlook e Teams, com e-mail corporativo e arquivos na nuvem."><img src="img/portfolio/microsoft-365.svg" alt="" width="20" height="20">Microsoft 365</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/windows-11.svg" data-tag="Microsoft" data-text="Sistema operacional para as estações de trabalho da sua empresa."><img src="img/portfolio/windows-11.svg" alt="" width="20" height="20">Windows 11 Pro</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/windows-server.svg" data-tag="Microsoft" data-text="Licenças de servidor e de acesso (CAL) para a sua infraestrutura."><img src="img/portfolio/windows-server.svg" alt="" width="20" height="20">Windows Server</button></li>
-                  <li><button class="lic-item" data-logo="img/portfolio/sql-server.svg" data-tag="Microsoft" data-text="Banco de dados para os sistemas e aplicações da sua organização."><img src="img/portfolio/sql-server.svg" alt="" width="20" height="20">SQL Server</button></li>
-                </ul>
-                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Solicite uma cotação <span aria-hidden="true">→</span></a>
+                <span class="pill pill--soft">Software e licenciamento</span>
+                <h3 class="area-panel__title">Produtos disponíveis</h3>
+                <p class="area-panel__text">Clique em um produto para ver os detalhes e pedir uma cotação.</p>
+                <ul class="lic-list" id="licList" data-produtos="home"></ul>
               </div>
             </article>
 
-            <!-- Suporte Técnico: o que é SLA, prazos e suporte pré e pós-venda -->
-            <article class="area-panel area-panel--support" role="tabpanel" id="panel-suporte" aria-labelledby="tab-suporte" hidden>
-
-              <!-- O que é SLA -->
+            <!-- Suporte técnico: o que é SLA, prazos e suporte pré e pós-venda -->
+            <article class="area-panel area-panel--support" role="tabpanel" id="panel-suporte" aria-labelledby="suporte" hidden>
               <div class="sla-explain">
                 <span class="pill pill--soft">O que é SLA?</span>
                 <h3 class="area-panel__title">Acordo de Nível de Serviço</h3>
-                <p class="area-panel__text">SLA é o compromisso de atendimento entre a TECNET e o seu negócio: define o que é atendido, com qual prioridade e em quanto tempo.</p>
+                <p class="area-panel__text">SLA é o compromisso de atendimento entre a TECNET e a sua organização: define o que é atendido, com qual prioridade e em quanto tempo.</p>
 
                 <ul class="sla-pillars">
                   <li class="sla-pillar sla-pillar--s">
@@ -166,7 +178,6 @@
                     <div class="sla-pillar__body">
                       <strong>Service</strong>
                       <span class="sla-pillar__pt">Serviço</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
                       <p>O que está coberto: dúvidas, falhas e solicitações sobre as soluções contratadas.</p>
                     </div>
                   </li>
@@ -175,7 +186,6 @@
                     <div class="sla-pillar__body">
                       <strong>Level</strong>
                       <span class="sla-pillar__pt">Nível</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V12M22 20V5"/></svg>
                       <p>A prioridade do chamado, definida pelo impacto na sua operação.</p>
                     </div>
                   </li>
@@ -184,24 +194,22 @@
                     <div class="sla-pillar__body">
                       <strong>Agreement</strong>
                       <span class="sla-pillar__pt">Acordo</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12l2 2 4-4M9 17h6"/></svg>
                       <p>O prazo combinado para o primeiro atendimento em cada nível.</p>
                     </div>
                   </li>
                 </ul>
 
                 <ol class="sla-flow">
-                  <li><span>1</span>Você abre o chamado por e-mail ou WhatsApp</li>
+                  <li><span>1</span>Você abre o chamado pelo formulário, e-mail ou WhatsApp</li>
                   <li><span>2</span>Classificamos a prioridade pelo impacto</li>
                   <li><span>3</span>Primeiro atendimento dentro do prazo</li>
                 </ol>
               </div>
 
-              <!-- Prazos por prioridade -->
               <div class="area-panel__side">
                 <span class="pill pill--soft">Prazos de atendimento</span>
                 <h3 class="area-panel__title">Tempo máximo para o primeiro atendimento</h3>
-                <!-- Confirmar com a equipe se os prazos contam em horário comercial: [PREENCHER] -->
+                <!-- REVISAR: confirmar com o suporte se os prazos contam em horário comercial -->
                 <p class="area-panel__text">Quanto maior o impacto no seu negócio, mais rápido é o atendimento.</p>
                 <ul class="sla-list" aria-label="Tempo máximo para o primeiro atendimento por prioridade">
                   <li class="sla-row sla-row--top" style="--fill: 17%;">
@@ -225,17 +233,15 @@
                     <span class="sla-row__time">até 8h</span>
                   </li>
                   <li class="sla-row" style="--fill: 100%;">
-                    <!-- Confirmar descrição com a equipe de suporte: [PREENCHER] -->
-                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.25"></i>Demais<small>Outras solicitações</small></span>
+                    <span class="sla-row__name"><i class="sla-dot" style="--lv: 0.25"></i>Demais<small>Solicitações gerais e dúvidas</small></span>
                     <span class="sla-row__bar" aria-hidden="true"><span></span></span>
                     <span class="sla-row__time">até 12h</span>
                   </li>
                 </ul>
-                <p class="area-panel__note">Para abrir um chamado, escreva para <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a> ou fale pelo WhatsApp.</p>
-                <a href="#contato" class="area-panel__link js-whatsapp" target="_blank" rel="noopener">Fale com o suporte <span aria-hidden="true">→</span></a>
+                <p class="area-panel__note">Para abrir um chamado, use o formulário abaixo (tipo “Suporte técnico”), escreva para <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a> ou fale pelo WhatsApp.</p>
+                <a href="#contato" class="area-panel__link" data-preencher='{"tipo":"suporte"}'>Abrir chamado <span aria-hidden="true">→</span></a>
               </div>
 
-              <!-- Suporte pré e pós-venda -->
               <div class="sales-support">
                 <div class="sales-card">
                   <span class="sales-card__icon">
@@ -243,20 +249,20 @@
                   </span>
                   <span class="sales-card__tag">Antes da compra</span>
                   <h4 class="sales-card__title">Suporte pré-venda</h4>
-                  <ul class="sales-card__list">
+                  <ul class="check-list">
                     <li>Entendemos a necessidade da sua equipe</li>
                     <li>Indicamos o licenciamento certo para cada uso</li>
                     <li>Tiramos dúvidas técnicas sobre os produtos</li>
                     <li>Preparamos a proposta, inclusive para órgãos públicos</li>
                   </ul>
                 </div>
-                <div class="sales-card sales-card--dark">
+                <div class="sales-card sales-card--brand">
                   <span class="sales-card__icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
                   </span>
                   <span class="sales-card__tag">Depois da compra</span>
                   <h4 class="sales-card__title">Suporte pós-venda</h4>
-                  <ul class="sales-card__list">
+                  <ul class="check-list check-list--on-brand">
                     <li>Orientação na ativação e no uso das licenças</li>
                     <li>Chamados atendidos conforme os prazos do SLA</li>
                     <li>Acompanhamento de renovações e novas licenças</li>
@@ -270,239 +276,331 @@
       </div>
     </section>
 
-    <!-- ===== Como funciona ===== -->
-    <section class="section steps-section" id="como-funciona">
+    <!-- ===== 4. Faixa de números (escura) ===== -->
+    <section class="band band--numbers" aria-labelledby="numerosTitle">
+      <div class="container">
+        <h2 class="visually-hidden" id="numerosTitle">A TECNET em números</h2>
+        <ul class="numbers">
+          <li class="number reveal">
+            <span class="number__value">+<span data-count="30">30</span> mil</span>
+            <span class="number__label">usuários migrados para a nuvem</span>
+          </li>
+          <li class="number reveal">
+            <span class="number__value"><span data-count="2014" data-from="2000">2014</span></span>
+            <span class="number__label">no mercado desde</span>
+          </li>
+          <li class="number reveal">
+            <span class="number__value"><span data-count="3">3</span></span>
+            <span class="number__label">unidades em PE e SP</span>
+          </li>
+          <li class="number reveal">
+            <span class="number__value"><span data-count="2">2</span>h</span>
+            <span class="number__label">primeiro atendimento em casos críticos</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 5. Mapa de unidades e área de atendimento (vindo do Site B) ===== -->
+    <section class="section about" id="sobre">
+      <div class="container about__grid">
+        <div class="about__map reveal" aria-hidden="true">
+          <svg class="brmap" id="brMap" viewBox="0 -68 438 470" focusable="false">
+            <defs>
+              <radialGradient id="mapFade" cx="55%" cy="45%" r="60%">
+                <stop offset="0%" class="stop-solid"/>
+                <stop offset="70%" class="stop-solid stop-85"/>
+                <stop offset="100%" class="stop-solid stop-50"/>
+              </radialGradient>
+              <mask id="mapMask"><rect width="400" height="400" fill="url(#mapFade)"/></mask>
+              <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" class="stop-brand-300"/>
+                <stop offset="100%" class="stop-brand"/>
+              </linearGradient>
+              <radialGradient id="pinGlow">
+                <stop offset="0%" class="stop-glow"/>
+                <stop offset="100%" class="stop-glow stop-0"/>
+              </radialGradient>
+            </defs>
+
+            <g id="mapDots" mask="url(#mapMask)"></g>
+
+            <path class="brmap__lead" d="M389 136 L 380 75"/>
+            <path id="brArc" class="brmap__arc" d="M271 289 Q 372 252 389 136" pathLength="1"/>
+            <circle class="brmap__runner" r="3">
+              <animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                <mpath href="#brArc"/>
+              </animateMotion>
+            </circle>
+            <g class="brmap__pin brmap__pin--alt" transform="translate(271 289)">
+              <circle class="brmap__halo" r="22"/><circle class="brmap__ring" r="7"/><circle class="brmap__dot" r="6"/>
+            </g>
+            <text class="brmap__label" x="256" y="316" text-anchor="end">São Paulo</text>
+            <g class="brmap__pin" transform="translate(389 136)">
+              <circle class="brmap__halo" r="22"/><circle class="brmap__ring" r="7"/><circle class="brmap__dot" r="6"/>
+            </g>
+            <text class="brmap__label" x="378" y="116" text-anchor="end">Pernambuco</text>
+
+            <!-- Lupa sobre Abreu e Lima e Janga -->
+            <circle class="brmap__lens" cx="366" cy="6" r="70"/>
+            <path class="brmap__arc" d="M338 -4 Q 374 -14 394 20" pathLength="1"/>
+            <g class="brmap__pin" transform="translate(338 -4)">
+              <circle class="brmap__halo" r="15"/><circle class="brmap__ring" r="5"/><circle class="brmap__dot" r="5"/>
+            </g>
+            <g class="brmap__pin brmap__pin--alt" transform="translate(394 20)">
+              <circle class="brmap__halo" r="15"/><circle class="brmap__ring" r="5"/><circle class="brmap__dot" r="5"/>
+            </g>
+            <text class="brmap__label brmap__label--lens" x="356" y="-26" text-anchor="middle">Abreu e Lima</text>
+            <text class="brmap__label brmap__label--lens" x="368" y="48" text-anchor="middle">Janga, Paulista</text>
+          </svg>
+        </div>
+
+        <div class="about__content">
+          <span class="eyebrow reveal">Sobre a TECNET</span>
+          <h2 class="section__title reveal">Atendemos <span class="text-accent">todo o Brasil</span></h2>
+          <p class="section__lead reveal">
+            A Tecnet Corporation do Brasil nasceu em Pernambuco em 2014. Hoje atende empresas, órgãos públicos
+            e instituições de ensino de todo o país a partir de Abreu e Lima e do Janga, em Paulista (PE), e de Alphaville (SP).
+          </p>
+
+          <ul class="units">
+            <li class="unit reveal">
+              <h3 class="unit__title">Abreu e Lima – PE</h3>
+              <p>Av. Presidente Castelo Branco, 249<br>Abreu e Lima – PE, 53520-020</p>
+              <a href="tel:+558135414912">(81) 3541-4912</a>
+            </li>
+            <li class="unit reveal">
+              <h3 class="unit__title">Janga, Paulista – PE</h3>
+              <!-- REVISAR: endereço completo da unidade do Janga -->
+              <p>Paulista – PE</p>
+              <a href="tel:+558135414912">(81) 3541-4912</a>
+            </li>
+            <li class="unit reveal">
+              <h3 class="unit__title">Alphaville – SP</h3>
+              <p>Av. Yojiro Takaoka, 4384, Sala 701, Cj 5590<br>Santana de Parnaíba – SP, 06541-038</p>
+              <a href="tel:+551132302592">(11) 3230-2592</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Governo e educação ===== -->
+    <section class="section section--soft" id="governo">
+      <div class="container">
+        <header class="section__header section__header--split reveal">
+          <div>
+            <span class="eyebrow">Governo e educação</span>
+            <h2 class="section__title">Atendimento a órgãos públicos com <span class="text-accent">conformidade</span></h2>
+            <p class="section__lead">Atendimento a órgãos públicos com conformidade e processos de aquisição adequados, da pesquisa de preços à entrega e ao suporte.</p>
+          </div>
+          <a href="#contato" class="btn btn--primary" data-preencher='{"tipo":"pesquisa_precos","segmento":"governo"}'>
+            Solicitar pesquisa de preços
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </header>
+
+        <ul class="segments">
+          <li class="segment reveal">
+            <picture>
+              <source srcset="img/fotos/governo.webp" type="image/webp">
+              <img src="img/fotos/governo.jpg" alt="Documentos e notebook sobre uma mesa de análise" width="720" height="384" loading="lazy" decoding="async">
+            </picture>
+            <div class="segment__body">
+              <span class="segment__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
+              <h3 class="segment__title">Governo</h3>
+              <p>Propostas e documentação preparadas para cada processo de compra, inclusive pesquisa de preços.</p>
+            </div>
+          </li>
+          <li class="segment reveal">
+            <picture>
+              <source srcset="img/fotos/educacao.webp" type="image/webp">
+              <img src="img/fotos/educacao.jpg" alt="Estudantes em sala de aula usando notebooks" width="720" height="384" loading="lazy" decoding="async">
+            </picture>
+            <div class="segment__body">
+              <span class="segment__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
+              <h3 class="segment__title">Educação</h3>
+              <p>Escolas, faculdades e universidades, com licenças acadêmicas para alunos, professores e equipe.</p>
+            </div>
+          </li>
+          <li class="segment reveal">
+            <picture>
+              <source srcset="img/fotos/empresas.webp" type="image/webp">
+              <img src="img/fotos/empresas.jpg" alt="Escritório corporativo moderno" width="720" height="384" loading="lazy" decoding="async">
+            </picture>
+            <div class="segment__body">
+              <span class="segment__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></span>
+              <h3 class="segment__title">Empresas</h3>
+              <p>Empresas de todos os portes, da primeira licença às renovações e à gestão do parque.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 7. Como funciona (Site A) ===== -->
+    <section class="section" id="como-funciona">
       <div class="container">
         <header class="section__header reveal">
           <span class="eyebrow">Como funciona</span>
-          <h2 class="section__title">Do pedido à <span class="text-gradient">licença ativa</span></h2>
+          <h2 class="section__title">Do pedido à <span class="text-accent">licença ativa</span></h2>
           <p class="section__lead">Um caminho simples, com a mesma equipe acompanhando você do primeiro contato ao suporte.</p>
         </header>
 
-        <ol class="steps reveal" id="steps">
+        <ol class="steps reveal">
           <li class="step">
-            <span class="step__num">01</span>
-            <span class="step__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
-            </span>
+            <span class="step__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>
+            <span class="step__num">Etapa 01</span>
             <h3 class="step__title">Conte o que precisa</h3>
-            <p class="step__text">Fale com a gente pelo WhatsApp ou e-mail: quais softwares, quantos usuários e para que tipo de uso.</p>
+            <p class="step__text">Pelo formulário ou WhatsApp: quais produtos, quantos usuários e para que tipo de uso.</p>
           </li>
           <li class="step">
-            <span class="step__num">02</span>
-            <span class="step__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-            </span>
+            <span class="step__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span class="step__num">Etapa 02</span>
             <h3 class="step__title">Receba a proposta</h3>
-            <p class="step__text">Indicamos o plano e o tipo de licença certos para o seu caso. Para órgãos públicos, com a documentação do processo.</p>
+            <p class="step__text">Indicamos o plano e a licença certos. Para órgãos públicos, com a documentação do processo.</p>
           </li>
           <li class="step">
-            <span class="step__num">03</span>
-            <span class="step__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
-            </span>
+            <span class="step__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg></span>
+            <span class="step__num">Etapa 03</span>
             <h3 class="step__title">Licenças originais</h3>
-            <p class="step__text">Com a proposta aprovada, entregamos as licenças originais Adobe e Microsoft para sua equipe começar a usar.</p>
+            <p class="step__text">Com a proposta aprovada, entregamos licenças e equipamentos originais para sua equipe começar.</p>
           </li>
           <li class="step">
-            <span class="step__num">04</span>
-            <span class="step__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
-            </span>
+            <span class="step__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg></span>
+            <span class="step__num">Etapa 04</span>
             <h3 class="step__title">Suporte contínuo</h3>
-            <p class="step__text">Depois da compra, o suporte técnico acompanha sua equipe, com prazos de atendimento por prioridade.</p>
-            <a href="#solucoes" class="step__link" data-open-tab="suporte">Ver prazos de atendimento <span aria-hidden="true">→</span></a>
+            <p class="step__text">Depois da compra, o suporte técnico acompanha sua equipe, com prazos por prioridade.</p>
+            <a href="#suporte" class="step__link">Ver prazos de atendimento <span aria-hidden="true">→</span></a>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===== Parceiros ===== -->
-    <section class="section partners" id="parceiros">
+    <!-- ===== 8. Selos de parceria (conteúdo em js/selos.js) ===== -->
+    <section class="section section--soft partners" id="parceiros">
       <div class="container partners__inner">
         <div class="partners__intro reveal">
-          <span class="eyebrow">Parceiros</span>
-          <h2 class="section__title">Revenda oficial e <span class="text-gradient">autorizada</span></h2>
-          <p class="section__lead">Trabalhamos com os fabricantes que a sua equipe já usa no dia a dia, com licenças originais e atendimento de quem conhece cada produto.</p>
-          <ul class="partners__checks">
-            <li>Licenças 100% originais</li>
-            <li>Atendimento especializado</li>
+          <span class="eyebrow">Parcerias</span>
+          <h2 class="section__title">Revenda oficial e <span class="text-accent">autorizada</span></h2>
+          <p class="section__lead">Trabalhamos com os fabricantes que a sua equipe já usa no dia a dia, com produtos originais e atendimento de quem conhece cada um.</p>
+          <ul class="check-list check-list--lg">
+            <li>Licenças e equipamentos 100% originais</li>
+            <li>Atendimento especializado por fabricante</li>
             <li>Empresas, governo e educação</li>
           </ul>
         </div>
-
-        <ul class="partners__list reveal" aria-label="Fabricantes parceiros">
-          <li class="partner">
-            <span class="partner__badge">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-              Revenda autorizada
-            </span>
-            <img class="partner__logo" src="img/parceiros/adobe.svg" alt="Adobe" width="190" height="50" loading="lazy">
-            <p class="partner__products">Creative Cloud · Acrobat Pro · Acrobat Sign</p>
-          </li>
-          <li class="partner">
-            <span class="partner__badge">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-              Revenda autorizada
-            </span>
-            <img class="partner__logo" src="img/parceiros/microsoft.svg" alt="Microsoft" width="220" height="47" loading="lazy">
-            <p class="partner__products">Microsoft 365 · Windows · Windows Server · SQL Server</p>
-          </li>
-        </ul>
+        <ul class="partners__list reveal" id="selos" aria-label="Selos de parceria"></ul>
       </div>
     </section>
 
-    <!-- ===== Sobre ===== -->
-    <section class="section about" id="sobre">
-      <div class="container">
-        <header class="section__header section__header--split reveal">
-          <div>
-            <span class="eyebrow">Sobre</span>
-            <h2 class="section__title">O diferencial <span class="text-gradient">TECNET</span></h2>
-            <p class="section__lead">
-              A Tecnet Corporation do Brasil atua desde 2014 levando tecnologia original a empresas,
-              órgãos públicos e instituições educacionais, com atuação em Pernambuco.
-            </p>
-          </div>
-        </header>
+    <!-- ===== 9. Formulário de cotação (montado por js/modulos/formulario.js) ===== -->
+    <section class="section" id="contato">
+      <div class="container contact">
+        <div class="contact__intro reveal">
+          <span class="eyebrow">Contato</span>
+          <h2 class="section__title">Solicite sua <span class="text-accent">cotação</span></h2>
+          <p class="section__lead">Preencha os dados e um especialista retorna em horário comercial. Se preferir, fale agora pelo WhatsApp.</p>
 
-        <!-- Diferenciais em grade "bento": cards de tamanhos diferentes -->
-        <!-- Diferenciais em abas: um por vez, com setas e passagem automática -->
-        <div class="diff-nav reveal">
-          <div class="diff-tabs" id="diffTabs" role="tablist" aria-label="Diferenciais da TECNET"></div>
-          <div class="diff-arrows">
-            <button class="diff-arrow" id="diffPrev" type="button" aria-label="Diferencial anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button class="diff-arrow" id="diffNext" type="button" aria-label="Próximo diferencial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-          </div>
+          <a href="https://wa.me/551132302592" class="wa-card js-whatsapp" target="_blank" rel="noopener">
+            <span class="wa-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/icones.svg#whatsapp"/></svg></span>
+            <span><small>WhatsApp</small><strong>(11) 3230-2592</strong></span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+
+          <dl class="contact__meta">
+            <div><dt>E-mail</dt><dd><a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a></dd></div>
+            <div><dt>Horário</dt><dd>Seg a sex, 9h às 18h</dd></div>
+          </dl>
         </div>
-        <ul class="bento bento--slides reveal" id="diffSlides">
-          <li class="bento__card bento__card--hero" data-tab="Desde 2014">
-            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=70" alt="Profissionais apertando as mãos ao fechar um acordo" loading="lazy">
-            <div class="bento__body">
-              <span class="bento__tag">Desde 2014</span>
-              <h3 class="bento__title bento__title--xl">Tecnologia original para empresas, governo e educação</h3>
-              <p class="bento__text">Mais de uma década levando licenças Adobe e Microsoft para organizações de todos os tamanhos.</p>
-            </div>
-          </li>
 
-          <li class="bento__card bento__card--clients" data-tab="Nossos clientes">
-            <img class="clients__bg" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy">
-            <div class="clients__head">
-              <span class="pill pill--glass">Para quem trabalhamos</span>
-              <h3 class="bento__title">Nossos clientes</h3>
-              <p class="bento__text">Do órgão público à empresa privada, cada setor compra de um jeito. A TECNET acompanha o processo de cada um, da escolha da licença ao suporte depois da compra.</p>
-            </div>
-            <ul class="clients__grid">
-              <li class="client-card">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&h=320&q=70" alt="Documentos e notebook sobre uma mesa de análise" loading="lazy">
-                <div class="client-card__body">
-                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
-                  <h4>Governo</h4>
-                  <p>Órgãos públicos, com propostas e documentação preparadas para cada processo de compra.</p>
-                </div>
-              </li>
-              <li class="client-card">
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&h=320&q=70" alt="Estudantes em sala de aula usando notebooks" loading="lazy">
-                <div class="client-card__body">
-                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
-                  <h4>Educacional</h4>
-                  <p>Escolas, faculdades e universidades, com licenças para alunos, professores e equipe.</p>
-                </div>
-              </li>
-              <li class="client-card">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&h=320&q=70" alt="Escritório corporativo moderno" loading="lazy">
-                <div class="client-card__body">
-                  <span class="client-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></span>
-                  <h4>Privado</h4>
-                  <p>Empresas de todos os portes, da primeira licença às renovações.</p>
-                </div>
-              </li>
-            </ul>
-          </li>
-
-          <li class="bento__card bento__card--photo" data-tab="Governo">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=70" alt="Fachada de prédios corporativos vista de baixo" loading="lazy">
-            <div class="bento__body">
-              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
-              <h3 class="bento__title">Experiência com governo</h3>
-              <p class="bento__text">Conhecemos as exigências de compras do setor público, da proposta à entrega.</p>
-            </div>
-          </li>
-
-          <li class="bento__card bento__card--photo" data-tab="Atendimento">
-            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=70" alt="Equipe conversando em reunião de trabalho" loading="lazy">
-            <div class="bento__body">
-              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.5 3.5 5.2"/></svg></span>
-              <h3 class="bento__title">Atendimento especializado</h3>
-              <p class="bento__text">Uma equipe que entende a sua necessidade e indica a solução certa antes da compra.</p>
-            </div>
-          </li>
-
-          <li class="bento__card bento__card--photo" data-tab="Pernambuco">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=70" alt="Equipe reunida em uma sala de reunião colorida" loading="lazy">
-            <div class="bento__body">
-              <span class="bento__icon bento__icon--glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-              <h3 class="bento__title">Atuação em Pernambuco</h3>
-              <p class="bento__text">Presença em Pernambuco para atender a sua organização de perto.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Chamada final ===== -->
-    <section class="cta">
-      <div class="container cta__inner reveal">
-        <h2 class="cta__title">Precisa de uma proposta?</h2>
-        <p class="cta__text">Fale com a nossa equipe e receba uma cotação.</p>
-        <a href="#contato" class="btn btn--whatsapp js-whatsapp" target="_blank" rel="noopener">
-          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
-          Falar no WhatsApp
-        </a>
+        <div class="contact__form reveal" data-quote-form>
+          <noscript>
+            <p class="form-noscript">O formulário precisa de JavaScript. Escreva para <a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a> ou fale pelo WhatsApp <a href="https://wa.me/551132302592">(11) 3230-2592</a>.</p>
+          </noscript>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== Contato e rodapé ===== -->
-  <footer class="footer" id="contato">
+  <!-- ===== Rodapé (escuro) ===== -->
+  <footer class="footer">
+    <div class="container footer__cta">
+      <div>
+        <h2 class="footer__cta-title">Precisa de uma proposta?</h2>
+        <p>Fale com a nossa equipe. Atendimento de segunda a sexta, das 9h às 18h.</p>
+      </div>
+      <div class="footer__cta-actions">
+        <a href="https://wa.me/551132302592" class="btn btn--whatsapp js-whatsapp" target="_blank" rel="noopener">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="img/icones.svg#whatsapp"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#contato" class="btn btn--light" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
+      </div>
+    </div>
+
     <div class="container footer__grid">
       <div class="footer__brand">
-        <a href="#inicio" class="brand" aria-label="TECNET – voltar ao início">
-          <img class="brand__mark" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
-          <span class="brand__name">TEC<span class="brand__accent">NET</span></span>
+        <a href="#inicio" class="brand brand--on-dark" aria-label="TECNET – voltar ao início">
+          <img class="brand__mark" src="img/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__name" aria-hidden="true">TEC<span class="brand__accent">NET</span></span>
         </a>
-        <p>Tecnet Corporation do Brasil<br>Revenda oficial Adobe e Microsoft.</p>
+        <p>Tecnet Corporation do Brasil. Revenda oficial Microsoft, Adobe, CorelDRAW, Lenovo e HP desde 2014.</p>
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__title">Telefone</h2>
+        <h2 class="footer__title">Unidades</h2>
         <ul class="footer__list">
-          <li><span class="footer__label">Pernambuco</span> <a href="tel:+558141080823">(81) 4108-0823</a></li>
+          <li><span class="footer__label">Abreu e Lima – PE</span>Av. Presidente Castelo Branco, 249, 53520-020<br><a href="tel:+558135414912">(81) 3541-4912</a></li>
+          <li><span class="footer__label">Janga, Paulista – PE</span>Paulista – PE</li>
+          <li><span class="footer__label">Alphaville – SP</span>Av. Yojiro Takaoka, 4384, Sala 701, Cj 5590, Santana de Parnaíba – SP, 06541-038<br><a href="tel:+551132302592">(11) 3230-2592</a></li>
         </ul>
-        <a href="#contato" class="btn btn--whatsapp btn--sm js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__title">E-mails</h2>
+        <h2 class="footer__title">Contato</h2>
         <ul class="footer__list">
-          <li><span class="footer__label">Atendimento (SAC)</span> <a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a></li>
-          <li><span class="footer__label">Suporte técnico</span> <a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a></li>
+          <li><span class="footer__label">Atendimento (SAC)</span><a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a></li>
+          <li><span class="footer__label">Suporte técnico</span><a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a></li>
+          <li><span class="footer__label">WhatsApp</span><a href="https://wa.me/551132302592" class="js-whatsapp" target="_blank" rel="noopener">(11) 3230-2592</a></li>
+          <li><span class="footer__label">Horário</span>Seg a sex, 9h às 18h</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Institucional</h2>
+        <ul class="footer__list">
+          <li><a href="adobe/">Adobe</a></li>
+          <li><a href="microsoft/">Microsoft</a></li>
+          <li><a href="arquivos/codigo-de-conduta-tecnet.pdf" target="_blank" rel="noopener">Código de Conduta (PDF)</a></li>
+          <li><a href="politica-de-privacidade.html">Política de privacidade</a></li>
+          <li><button type="button" class="footer__linkbtn" data-cookie-prefs>Preferências de cookies</button></li>
         </ul>
       </div>
     </div>
 
     <div class="footer__bottom">
       <div class="container">
-        <p>© <span id="ano">2026</span> TECNET – Todos os direitos reservados.</p>
+        <p>© <span data-ano>2026</span> Tecnet Corporation do Brasil. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Botão flutuante WhatsApp -->
-  <a href="#contato" class="whatsapp-float js-whatsapp" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+  <!-- Botão flutuante de WhatsApp -->
+  <a href="https://wa.me/551132302592" class="whatsapp-float js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/icones.svg#whatsapp"/></svg>
   </a>
 
-  <script src="js/script.js"></script>
+  <!-- Painel de detalhes do produto (preenchido por js/modulos/produtos-ui.js) -->
+  <dialog class="drawer" id="productDrawer" aria-labelledby="drawerTitle"></dialog>
+
+  <!-- Banner de cookies (js/modulos/cookies.js) -->
+  <div class="cookie" id="cookieBanner" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies essenciais para o site funcionar e, com sua permissão, cookies de medição para melhorar sua experiência. Saiba mais na <a href="politica-de-privacidade.html">Política de privacidade</a>.</p>
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--outline btn--sm" data-cookie="recusado">Recusar</button>
+      <button type="button" class="btn btn--primary btn--sm" data-cookie="aceito">Aceitar</button>
+    </div>
+  </div>
 </body>
 </html>
