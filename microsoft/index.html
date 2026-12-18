@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft 365, Copilot e licenças Microsoft | TECNET</title>
+  <meta name="description" content="Microsoft 365 Business e Enterprise, Copilot, Windows, Windows Server e SQL Server via CSP, com a TECNET, revenda oficial Microsoft desde 2014.">
+  <link rel="canonical" href="https://tecnetbr.com/microsoft/">
+  <meta name="theme-color" content="#3e4095">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="TECNET">
+  <meta property="og:title" content="Microsoft 365, Copilot e licenças Microsoft | TECNET">
+  <meta property="og:description" content="Microsoft 365 Business e Enterprise, Copilot, Windows, Windows Server e SQL Server via CSP, com a TECNET, revenda oficial Microsoft desde 2014.">
+  <meta property="og:url" content="https://tecnetbr.com/microsoft/">
+  <meta property="og:image" content="https://tecnetbr.com/img/og-tecnet.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="../" class="brand" aria-label="TECNET – início">
+        <!-- LOGO: para trocar, substitua o arquivo img/logo.svg (veja docs/UNIFICACAO.md) -->
+        <img class="brand__mark" src="../img/logo.svg" alt="" width="40" height="40">
+        <span class="brand__name" aria-hidden="true">TEC<span class="brand__accent">NET</span></span>
+      </a>
+
+      <a href="#contato" class="btn btn--primary btn--sm header__cta" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Menu principal">
+        <ul class="nav__list">
+          <li><a href="../#solucoes" class="nav__link">Soluções</a></li>
+          <li><a href="../adobe/" class="nav__link">Adobe</a></li>
+          <li><a href="../microsoft/" class="nav__link is-active" aria-current="page">Microsoft</a></li>
+          <li><a href="../#governo" class="nav__link">Governo</a></li>
+          <li><a href="../#suporte" class="nav__link">Suporte</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+        <a href="#contato" class="btn btn--primary btn--sm nav__cta" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Você está em">
+          <ol><li><a href="../">Início</a></li><li aria-current="page">Microsoft</li></ol>
+        </nav>
+        <img class="page-hero__logo" src="../img/parceiros/microsoft.svg" alt="Microsoft" width="187" height="40">
+        <h1 class="page-hero__title">Microsoft 365, Copilot e licenças <span class="text-accent">Microsoft</span></h1>
+        <p class="page-hero__lead">Do e-mail corporativo ao servidor: escolhemos com você o plano e a modalidade certos, migramos o ambiente e acompanhamos o uso no dia a dia.</p>
+        <div class="hero__actions">
+          <a href="#contato" class="btn btn--primary btn--lg" data-preencher='{"tipo":"cotacao","fabricante":"microsoft"}'>
+            Solicitar cotação Microsoft
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#planos" class="btn btn--outline btn--lg">Comparar planos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produtos vindos de js/produtos.js (fabricante "microsoft") -->
+    <section class="section" id="produtos" aria-labelledby="produtosTitle">
+      <div class="container">
+        <header class="section__header section__header--split">
+          <div>
+            <span class="eyebrow">Produtos</span>
+            <h2 class="section__title" id="produtosTitle">Soluções Microsoft</h2>
+            <p class="section__lead">Veja o que está incluso em cada produto e as modalidades de licenciamento disponíveis.</p>
+          </div>
+        </header>
+        <ul class="products" data-produtos-grid="microsoft"></ul>
+      </div>
+    </section>
+
+    <!-- Planos Microsoft 365 (vindo da seção de planos do Site B). REVISAR: conteúdo dos planos com o comercial -->
+    <section class="section section--soft" id="planos" aria-labelledby="planosTitle">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Microsoft 365</span>
+          <h2 class="section__title" id="planosTitle">Compare os planos</h2>
+          <p class="section__lead">Business para até 300 usuários; Enterprise para grandes organizações. O Copilot pode ser contratado como complemento.</p>
+        </header>
+
+        <div class="plan-tabs__wrap">
+          <div class="plan-tabs" role="tablist" aria-label="Linhas de planos">
+            <button class="plan-tab is-active" type="button" role="tab" id="tab-business" aria-selected="true" aria-controls="planos-business">Business</button>
+            <button class="plan-tab" type="button" role="tab" id="tab-enterprise" aria-selected="false" aria-controls="planos-enterprise" tabindex="-1">Enterprise</button>
+          </div>
+        </div>
+
+        <div class="plans is-active" id="planos-business" role="tabpanel" aria-labelledby="tab-business">
+          <article class="plan">
+            <p class="plan__tier">Business</p>
+            <h3>Basic</h3>
+            <p class="plan__desc">Comunicação e colaboração na web e no celular.</p>
+            <ul class="check-list">
+              <li>E-mail corporativo com o domínio da empresa</li>
+              <li>Word, Excel, PowerPoint e Outlook na web e no celular</li>
+              <li>Microsoft Teams: chat, chamadas e reuniões</li>
+              <li>1 TB de armazenamento por usuário</li>
+              <li>Até 300 usuários</li>
+            </ul>
+          </article>
+          <article class="plan plan--featured">
+            <span class="plan__badge">Mais escolhido</span>
+            <p class="plan__tier">Business</p>
+            <h3>Standard</h3>
+            <p class="plan__desc">Tudo do Basic, com os aplicativos para computador.</p>
+            <ul class="check-list">
+              <li>Aplicativos do Office instalados no computador</li>
+              <li>Webinars com inscrição e relatórios</li>
+              <li>Microsoft Loop e Clipchamp</li>
+              <li>Copilot disponível como complemento</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <p class="plan__tier">Business</p>
+            <h3>Premium</h3>
+            <p class="plan__desc">Tudo do Standard, com segurança avançada.</p>
+            <ul class="check-list">
+              <li>Gestão avançada de identidade e acesso</li>
+              <li>Proteção contra vírus e phishing</li>
+              <li>Gerenciamento e segurança de dispositivos</li>
+              <li>Classificação e proteção de dados sensíveis</li>
+              <li>Copilot disponível como complemento</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="plans" id="planos-enterprise" role="tabpanel" aria-labelledby="tab-enterprise" hidden>
+          <article class="plan">
+            <p class="plan__tier">Office 365</p>
+            <h3>E1</h3>
+            <p class="plan__desc">Aplicativos na web, e-mail e armazenamento.</p>
+            <ul class="check-list">
+              <li>E-mail, armazenamento e compartilhamento</li>
+              <li>1 TB no OneDrive por usuário</li>
+              <li>Aplicativos do Office na web</li>
+              <li>Copilot como opção adicional</li>
+            </ul>
+          </article>
+          <article class="plan plan--featured">
+            <span class="plan__badge">Recomendado</span>
+            <p class="plan__tier">Microsoft 365</p>
+            <h3>E3</h3>
+            <p class="plan__desc">Produtividade completa com gestão e proteção de dados.</p>
+            <ul class="check-list">
+              <li>Aplicativos em até 5 PCs ou Macs, 5 tablets e 5 celulares</li>
+              <li>Windows Enterprise e gerenciamento com Intune</li>
+              <li>Proteção de informações e prevenção de vazamento de dados</li>
+              <li>Copilot como opção adicional</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <p class="plan__tier">Microsoft 365</p>
+            <h3>E5</h3>
+            <p class="plan__desc">Tudo do E3, com segurança, conformidade e análise avançadas.</p>
+            <ul class="check-list">
+              <li>Proteção avançada contra ameaças</li>
+              <li>Conformidade e governança de dados avançadas</li>
+              <li>Análise de dados com Power BI Pro</li>
+              <li>Copilot como opção adicional</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="plans__note">Planos Enterprise também disponíveis sem Teams. Valores e condições sob consulta para o seu volume de licenças.</p>
+      </div>
+    </section>
+
+    <!-- CSP x EES. REVISAR: texto inteiro com o comercial antes de publicar -->
+    <section class="section" id="csp-ees" aria-labelledby="cspTitle">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Modalidades</span>
+          <h2 class="section__title" id="cspTitle">CSP ou EES: qual <span class="text-accent">contrato</span> escolher?</h2>
+          <p class="section__lead">Para a maioria das organizações, o CSP é mais vantajoso: dá para começar pequeno, ajustar a quantidade e escolher entre pagamento mensal ou anual, sem compromisso de três anos.</p>
+        </header>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <caption>Comparação geral. As regras de cada contrato podem mudar; a equipe TECNET confirma as condições vigentes na proposta.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Critério</th>
+                <th scope="col" class="is-highlight">CSP (Cloud Solution Provider)</th>
+                <th scope="col">EES (Enrollment for Education Solutions)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prazo</th>
+                <td class="is-highlight">Mensal ou anual</td>
+                <td>Contrato de longo prazo, normalmente de 3 anos</td>
+              </tr>
+              <tr>
+                <th scope="row">Quantidade de licenças</th>
+                <td class="is-highlight">Ajustável conforme a equipe cresce ou diminui</td>
+                <td>Contagem fixa por período, com ajustes no aniversário do contrato</td>
+              </tr>
+              <tr>
+                <th scope="row">Volume mínimo</th>
+                <td class="is-highlight">A partir de 1 licença</td>
+                <td>Exige quantidade mínima de licenças</td>
+              </tr>
+              <tr>
+                <th scope="row">Pagamento</th>
+                <td class="is-highlight">Mensal ou anual, conforme o plano</td>
+                <td>Anual, durante toda a vigência</td>
+              </tr>
+              <tr>
+                <th scope="row">Suporte</th>
+                <td class="is-highlight">Direto com a TECNET, parceira responsável pela conta</td>
+                <td>Pelo revendedor e pelos canais da Microsoft</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="porqueTitle">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Por que a TECNET</span>
+          <h2 class="section__title" id="porqueTitle">Por que comprar Microsoft com a <span class="text-accent">TECNET</span></h2>
+        </header>
+        <ul class="why">
+          <li class="why__item reveal">
+            <span class="why__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+            <h3>Revenda oficial</h3>
+            <p>Licenças originais no seu tenant, com gestão, renovação e otimização para não pagar por licença parada.</p>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/></svg></span>
+            <h3>Migração e suporte</h3>
+            <p>Mais de 30 mil usuários migrados para a nuvem e suporte com prazos de atendimento por prioridade.</p>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span>
+            <h3>Governo e educação</h3>
+            <p>Propostas e documentação para órgãos públicos, inclusive pesquisa de preços, e licenciamento acadêmico.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact">
+        <div class="contact__intro reveal">
+          <span class="eyebrow">Cotação Microsoft</span>
+          <h2 class="section__title">Peça sua <span class="text-accent">cotação</span></h2>
+          <p class="section__lead">O formulário já vem com a Microsoft selecionada. Marque os produtos e a quantidade, e um especialista retorna em horário comercial.</p>
+          <a href="https://wa.me/551132302592" class="wa-card js-whatsapp" target="_blank" rel="noopener">
+            <span class="wa-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/icones.svg#whatsapp"/></svg></span>
+            <span><small>WhatsApp</small><strong>(11) 3230-2592</strong></span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="contact__form reveal" data-quote-form data-fabricante="microsoft">
+          <noscript><p class="form-noscript">O formulário precisa de JavaScript. Escreva para <a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__cta">
+      <div>
+        <h2 class="footer__cta-title">Precisa de uma proposta?</h2>
+        <p>Fale com a nossa equipe. Atendimento de segunda a sexta, das 9h às 18h.</p>
+      </div>
+      <div class="footer__cta-actions">
+        <a href="https://wa.me/551132302592" class="btn btn--whatsapp js-whatsapp" target="_blank" rel="noopener">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../img/icones.svg#whatsapp"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#contato" class="btn btn--light" data-preencher='{"tipo":"cotacao"}'>Solicitar cotação</a>
+      </div>
+    </div>
+
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="../" class="brand brand--on-dark" aria-label="TECNET – voltar ao início">
+          <img class="brand__mark" src="../img/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__name" aria-hidden="true">TEC<span class="brand__accent">NET</span></span>
+        </a>
+        <p>Tecnet Corporation do Brasil. Revenda oficial Microsoft, Adobe, CorelDRAW, Lenovo e HP desde 2014.</p>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Unidades</h2>
+        <ul class="footer__list">
+          <li><span class="footer__label">Abreu e Lima – PE</span>Av. Presidente Castelo Branco, 249, 53520-020<br><a href="tel:+558135414912">(81) 3541-4912</a></li>
+          <li><span class="footer__label">Janga, Paulista – PE</span>Paulista – PE</li>
+          <li><span class="footer__label">Alphaville – SP</span>Av. Yojiro Takaoka, 4384, Sala 701, Cj 5590, Santana de Parnaíba – SP, 06541-038<br><a href="tel:+551132302592">(11) 3230-2592</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Contato</h2>
+        <ul class="footer__list">
+          <li><span class="footer__label">Atendimento (SAC)</span><a href="mailto:sac@tecnetbr.com">sac@tecnetbr.com</a></li>
+          <li><span class="footer__label">Suporte técnico</span><a href="mailto:suporte@tecnetbr.com">suporte@tecnetbr.com</a></li>
+          <li><span class="footer__label">WhatsApp</span><a href="https://wa.me/551132302592" class="js-whatsapp" target="_blank" rel="noopener">(11) 3230-2592</a></li>
+          <li><span class="footer__label">Horário</span>Seg a sex, 9h às 18h</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Institucional</h2>
+        <ul class="footer__list">
+          <li><a href="../adobe/">Adobe</a></li>
+          <li><a href="../microsoft/">Microsoft</a></li>
+          <li><a href="../arquivos/codigo-de-conduta-tecnet.pdf" target="_blank" rel="noopener">Código de Conduta (PDF)</a></li>
+          <li><a href="../politica-de-privacidade.html">Política de privacidade</a></li>
+          <li><button type="button" class="footer__linkbtn" data-cookie-prefs>Preferências de cookies</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© <span data-ano>2026</span> Tecnet Corporation do Brasil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a href="https://wa.me/551132302592" class="whatsapp-float js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/icones.svg#whatsapp"/></svg>
+  </a>
+
+  <!-- Painel de detalhes do produto (preenchido por js/modulos/produtos-ui.js) -->
+  <dialog class="drawer" id="productDrawer" aria-labelledby="drawerTitle"></dialog>
+
+  <!-- Banner de cookies (js/modulos/cookies.js) -->
+  <div class="cookie" id="cookieBanner" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies essenciais para o site funcionar e, com sua permissão, cookies de medição para melhorar sua experiência. Saiba mais na <a href="../politica-de-privacidade.html">Política de privacidade</a>.</p>
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--outline btn--sm" data-cookie="recusado">Recusar</button>
+      <button type="button" class="btn btn--primary btn--sm" data-cookie="aceito">Aceitar</button>
+    </div>
+  </div>
+</body>
+</html>
