@@ -858,6 +858,28 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .partner__badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .partner__products { width: 100%; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
 
+/* ---------- 13b. Ética e integridade ---------- */
+.ethics { padding-bottom: 0; }
+.ethics__card {
+  display: grid; gap: 32px; align-items: center;
+  padding: 32px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--surface) 0%, var(--bg-soft) 100%);
+}
+.ethics__btn { margin-top: 24px; }
+.ethics__pdf { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ethics__list { display: grid; gap: 12px; }
+.ethics__list li {
+  display: grid; gap: 4px; padding: 16px 18px 16px 20px;
+  border-left: 3px solid var(--accent); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 1px 0 var(--line);
+}
+.ethics__list strong { color: var(--title); font-weight: 600; }
+.ethics__list span { color: var(--muted); font-size: 0.92rem; }
+@media (min-width: 640px) { .ethics__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+  .ethics__card { grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 48px; }
+}
+
 /* ---------- 14. Contato e formulário ---------- */
 .contact { display: grid; gap: 40px; align-items: start; }
 .wa-card {
