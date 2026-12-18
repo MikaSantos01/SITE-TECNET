@@ -5,12 +5,14 @@
    Nada disso roda com "reduzir movimento", em telas de toque, ou com a hero fora da tela. */
 
 import { $, $$, prefersReducedMotion } from './util.js';
+import { initEstrelas } from './estrelas.js';
 
 const INTERVALO_MS = 2800;
 
 export function initHero() {
   const card = $('#heroCard');
   if (!card) return;
+  initEstrelas(card);
 
   const linhas = $$('.console__row', card);
   const reduzir = prefersReducedMotion();
