@@ -9,7 +9,7 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 
 | Parte | Origem | Observação |
 |---|---|---|
-| Estrutura da home, tema claro, hero com rede de partículas | A | Canvas agora lê as cores das variáveis CSS |
+| Estrutura da home e tema claro | A | A hero ganhou um painel ilustrativo de licenças (ver "Decisões") |
 | Logo (marca + "TEC**NET**") | A | Arquivo único `img/logo.svg` (ver "Trocar a logo") |
 | Notebook de licenças em "Software e licenciamento" | A | Reto (sem inclinação); troca só no clique, como no Site A; os detalhes saem da tela como holograma. Lista vem de `js/produtos.js` |
 | Suporte com SLA explicado, "Como funciona" | A | "Como funciona" ficou clara (era escura) |
@@ -28,6 +28,7 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 - **CSS reescrito.** O `style.css` do Site A tinha cerca de 1.700 linhas de camadas que se sobrescreviam. O novo arquivo tem 17 seções numeradas, tokens no topo e nenhuma cor fora de `:root` (verificado: nenhum `#hex` ou `rgb()` fora dos tokens, nem no JS).
 - **ES modules.** `js/main.js` importa módulos de `js/modulos/`. Por isso o site **precisa de um servidor HTTP**: abrir o `index.html` direto (file://) não funciona.
 - **Lenovo e HP voltaram.** O Site A tinha removido as duas marcas, mas o pedido inclui as duas na faixa de parceiros e nos selos. No formulário elas aparecem como linhas de equipamento (notebooks, desktops etc.).
+- **Hero nova:** saíram a foto e a rede de partículas. No lugar, um painel ilustrativo de licenças com cartões flutuantes (2h, +30 mil, PE · SP), em HTML e CSS. Interação leve: as camadas seguem o mouse em poucos pixels, um brilho acompanha o cursor e a linha em destaque troca a cada 2,8 s. Nada disso roda com "reduzir movimento", em telas de toque ou com a hero fora da tela. Sem foto, o maior elemento da primeira tela passa a ser o título, o que ajuda o carregamento.
 - **Retirados:** o carrossel "bento" de diferenciais do Site A e o "Como funciona" escuro, para deixar o escuro só nas faixas de respiro.
 - **Telefone de PE** mudou de (81) 4108-0823 para (81) 3541-4912, conforme o pedido.
 - **CNPJ alfanumérico.** A validação aceita o formato novo da Receita (IN RFB 2.229/2024, emitido desde julho de 2026), além do numérico. A BrasilAPI só é consultada para CNPJ numérico.
@@ -52,9 +53,6 @@ Branch: `unificacao` (sem merge na `main` e sem push até aprovação).
 
 | Arquivo | Tamanho |
 |---|---|
-| `img/fotos/hero-1600.webp` (imagem principal, pré-carregada) | 148 KB |
-| `img/fotos/hero-900.webp` (celular) | 88 KB |
-| `img/fotos/hero-1600.jpg` (fallback) | 198 KB |
 | `governo` / `educacao` / `empresas` `.webp` (720×384) | 36 / 47 / 27 KB |
 
 Todas têm `width`/`height`, `decoding="async"` e, abaixo da dobra, `loading="lazy"`. `img/og-tecnet.png` (1200×630, 245 KB) é só para compartilhamento e não carrega na página. A fonte dela é `scripts/og-tecnet.html`.
