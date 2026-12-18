@@ -21,7 +21,7 @@ export const N8N_TIMEOUT_MS = 15000;
 
 /** WhatsApp comercial: país + DDD + número, só dígitos. */
 export const WHATSAPP_NUMERO = '551132302592';
-export const WHATSAPP_MENSAGEM_PADRAO = 'Olá! Vim pelo site da TECNET e gostaria de falar com um especialista.';
+export const WHATSAPP_MENSAGEM_PADRAO = 'Olá! Vim pelo site da TECNET.';
 
 /** Consulta pública de CNPJ (sem chave). Se falhar, o usuário digita normalmente. */
 export const BRASILAPI_CNPJ_URL = 'https://brasilapi.com.br/api/cnpj/v1/';
