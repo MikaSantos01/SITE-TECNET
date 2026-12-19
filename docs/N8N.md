@@ -35,6 +35,7 @@ Dicas:
 - `consentimento_lgpd` precisa ser `true`. Se não for, recuse.
 - Obrigatórios: `tipo`, `nome`, `email`, `telefone`, `cnpj`, `organizacao`. Para `suporte`, também `mensagem`.
 - `tipo` ∈ `cotacao`, `suporte`, `pesquisa_precos`.
+  > Hoje o formulário do site só envia `tipo: "cotacao"` (suporte vai por e-mail/WhatsApp) e não pergunta mais cargo, cidade e UF: `cargo`, `cidade` e `uf` chegam sempre vazios. Os outros tipos e campos continuam aceitos, caso voltem.
 - `cnpj` com 14 caracteres (números, ou letras e números no CNPJ alfanumérico). Refaça a conta do dígito verificador.
 - O honeypot (`website`) nunca chega: se estiver preenchido, o próprio navegador descarta o envio. Mesmo assim, limite a taxa de envios por IP.
 

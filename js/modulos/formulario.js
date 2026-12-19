@@ -13,13 +13,11 @@ import {
   emailValido, digitos,
 } from './validacao.js';
 
-const TIPOS = {
-  cotacao: 'Cotação comercial',
-  suporte: 'Suporte técnico',
-  pesquisa_precos: 'Pesquisa de preços (governo)',
-};
+/* O formulário atende só cotação comercial (suporte vai por e-mail/WhatsApp).
+   O "tipo" continua no payload porque o n8n separa os fluxos por ele. */
+const TIPO = 'cotacao';
+const TIPO_NOME = 'Cotação comercial';
 const SEGMENTOS = { empresa: 'Empresa', governo: 'Governo', educacao: 'Educação' };
-const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 
 const ICON_SPINNER = '<span class="spinner" aria-hidden="true"></span>';
 const ICON_WA = (base) => `<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${base}img/icones.svg#whatsapp"/></svg>`;
@@ -45,36 +43,21 @@ const select = ({ id, label, opcoes, required = false, vazio = 'Selecione', wide
 
 function modelo() {
   const fabricantes = Object.fromEntries(FABRICANTES.map((f) => [f.id, f.nome]));
-  const ufs = Object.fromEntries(UFS.map((u) => [u, u]));
   const politica = asset('politica-de-privacidade.html');
   return `
   <form class="quote" id="quoteForm" novalidate aria-labelledby="quoteTitle">
     <h3 class="quote__title" id="quoteTitle">Formulário de contato</h3>
     <p class="quote__legend">Campos com <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
 
-    <fieldset class="segmented" data-campo="tipo">
-      <legend>Tipo de solicitação <span class="req" aria-hidden="true">*</span></legend>
-      <div class="segmented__options">
-        ${Object.entries(TIPOS).map(([v, t], i) => `
-          <label class="segmented__opt">
-            <input type="radio" name="tipo" value="${v}" ${i === 0 ? 'checked' : ''} required>
-            <span>${t}</span>
-          </label>`).join('')}
-      </div>
-    </fieldset>
-
     <div class="quote__grid">
       ${campo({ id: 'nome', label: 'Nome', required: true, attrs: 'autocomplete="name" maxlength="120"' })}
-      ${campo({ id: 'cargo', label: 'Cargo', attrs: 'autocomplete="organization-title" maxlength="80"' })}
       ${campo({ id: 'email', label: 'E-mail corporativo', type: 'email', required: true, attrs: 'autocomplete="email" inputmode="email" maxlength="160"' })}
       ${campo({ id: 'telefone', label: 'Telefone / WhatsApp', type: 'tel', required: true, attrs: 'autocomplete="tel-national" inputmode="tel" maxlength="15"' })}
       ${campo({ id: 'cnpj', label: 'CNPJ', required: true, attrs: 'inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="18"', hint: 'Com o CNPJ válido, preenchemos os dados da organização.' })}
-      ${campo({ id: 'organizacao', label: 'Empresa ou órgão', required: true, attrs: 'autocomplete="organization" maxlength="160"' })}
-      ${campo({ id: 'cidade', label: 'Cidade', attrs: 'autocomplete="address-level2" maxlength="80"' })}
-      ${select({ id: 'uf', label: 'UF', opcoes: ufs })}
+      ${campo({ id: 'organizacao', label: 'Nome fantasia', required: true, wide: true, hint: 'Nome da empresa ou órgão como consta no CNPJ.', attrs: 'autocomplete="organization" maxlength="160"' })}
       ${select({ id: 'segmento', label: 'Segmento', opcoes: SEGMENTOS, wide: true })}
 
-      <div class="quote__comercial field--wide" data-so-comercial>
+      <div class="quote__comercial field--wide">
         <div class="quote__grid">
           ${select({ id: 'fabricante', label: 'Fabricante', opcoes: fabricantes })}
           ${campo({ id: 'quantidade', label: 'Quantidade', type: 'number', attrs: 'min="1" max="100000" step="1" inputmode="numeric"', hint: 'Licenças ou equipamentos.' })}
@@ -123,16 +106,12 @@ export function initFormulario() {
   const status = $('#quoteStatus', form);
   const btn = $('.quote__submit', form);
   const btnLabel = $('.quote__submit-label', btn);
-  const blocoComercial = $('[data-so-comercial]', form);
   const produtosBox = $('#q-produtos', form);
   const produtosOpcoes = $('.produtos__opcoes', form);
-  const msgLabel = $('#q-mensagem-label', form);
   const cnpjDica = $('#q-cnpj-dica', form);
   const autoPreenchido = new Set();
   let ultimaConsulta = '';
   let enviando = false;
-
-  const tipoAtual = () => $('input[name="tipo"]:checked', form)?.value || 'cotacao';
 
   /* Erros por campo */
   const setErro = (id, msg) => {
@@ -143,19 +122,6 @@ export function initFormulario() {
     if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     if (erro) erro.textContent = msg || '';
   };
-
-  /* Tipo de solicitação: suporte esconde fabricante/produto/quantidade */
-  const aplicarTipo = () => {
-    const suporte = tipoAtual() === 'suporte';
-    blocoComercial.hidden = suporte;
-    msgLabel.textContent = suporte ? 'Descreva o problema' : 'Mensagem ou observações';
-    const msg = el('mensagem');
-    msg.required = suporte;
-    msg.toggleAttribute('aria-required', suporte);
-    if (suporte) msgLabel.insertAdjacentHTML('beforeend', ' <span class="req" aria-hidden="true">*</span>');
-    if (!suporte) setErro('mensagem', '');
-  };
-  $$('input[name="tipo"]', form).forEach((r) => r.addEventListener('change', aplicarTipo));
 
   /* Produtos conforme o fabricante */
   const renderProdutos = (marcar = []) => {
@@ -185,7 +151,7 @@ export function initFormulario() {
   });
 
   /* Campos digitados pela pessoa deixam de ser "automáticos" */
-  ['organizacao', 'cidade', 'uf'].forEach((id) => {
+  ['organizacao'].forEach((id) => {
     el(id).addEventListener('input', () => autoPreenchido.delete(id));
     el(id).addEventListener('change', () => autoPreenchido.delete(id));
   });
@@ -221,9 +187,7 @@ export function initFormulario() {
       if (!res.ok) throw new Error(String(res.status));
       const dados = await res.json();
       if (limparCnpj(el('cnpj').value) !== limpo) return; // mudou durante a consulta
-      preencherSeVazio('organizacao', dados.razao_social || dados.nome_fantasia);
-      preencherSeVazio('cidade', titulo(dados.municipio));
-      preencherSeVazio('uf', dados.uf);
+      preencherSeVazio('organizacao', dados.nome_fantasia || dados.razao_social);
       cnpjDica.textContent = 'Dados preenchidos a partir do CNPJ. Confira antes de enviar.';
     } catch {
       ultimaConsulta = '';
@@ -248,10 +212,9 @@ export function initFormulario() {
     else if (!telefoneValido(v('telefone'))) erros.telefone = 'Informe o telefone com DDD, como (81) 99999-9999.';
     if (!v('cnpj')) erros.cnpj = 'Informe o CNPJ.';
     else if (!cnpjValido(v('cnpj'))) erros.cnpj = 'CNPJ inválido. Confira os números digitados.';
-    if (!v('organizacao')) erros.organizacao = 'Informe o nome da empresa ou órgão.';
-    if (tipoAtual() === 'suporte' && !v('mensagem')) erros.mensagem = 'Descreva o problema para agilizar o atendimento.';
+    if (!v('organizacao')) erros.organizacao = 'Informe o nome fantasia que consta no CNPJ.';
     const qtd = v('quantidade');
-    if (tipoAtual() !== 'suporte' && qtd && (!/^\d+$/.test(qtd) || Number(qtd) < 1)) erros.quantidade = 'Informe um número inteiro maior que zero.';
+    if (qtd &&(!/^\d+$/.test(qtd) || Number(qtd) < 1)) erros.quantidade = 'Informe um número inteiro maior que zero.';
     if (!el('consentimento').checked) erros.consentimento = 'É preciso concordar para enviarmos o retorno.';
 
     ['nome', 'email', 'telefone', 'cnpj', 'organizacao', 'mensagem', 'quantidade', 'consentimento']
@@ -261,22 +224,21 @@ export function initFormulario() {
 
   /* Payload no formato combinado com o n8n (docs/N8N.md) */
   const montarPayload = () => {
-    const suporte = tipoAtual() === 'suporte';
     const v = (id) => el(id).value.trim();
     return {
-      tipo: tipoAtual(),
+      tipo: TIPO,
       nome: v('nome'),
-      cargo: v('cargo'),
+      cargo: '',  // campo removido do formulário; mantido vazio para o n8n
       email: v('email').toLowerCase(),
       telefone: digitos(v('telefone')),
       cnpj: limparCnpj(v('cnpj')),
       organizacao: v('organizacao'),
-      cidade: v('cidade'),
-      uf: v('uf'),
+      cidade: '', // idem
+      uf: '',     // idem
       segmento: v('segmento'),
-      fabricante: suporte ? '' : nomeFabricante(v('fabricante')),
-      produtos: suporte ? [] : $$('input[name="produtos"]:checked', form).map((c) => c.value),
-      quantidade: suporte ? 0 : Number(v('quantidade')) || 0,
+      fabricante: nomeFabricante(v('fabricante')),
+      produtos: $$('input[name="produtos"]:checked', form).map((c) => c.value),
+      quantidade: Number(v('quantidade')) || 0,
       mensagem: v('mensagem'),
       consentimento_lgpd: el('consentimento').checked,
       origem: { pagina: location.origin + location.pathname, ...lerUtms() },
@@ -287,19 +249,17 @@ export function initFormulario() {
   /* Mensagem do WhatsApp com todos os dados */
   const textoWhatsapp = (p) => {
     const linhas = [
-      `*Solicitação pelo site – ${TIPOS[p.tipo]}*`,
+      `*Solicitação pelo site – ${TIPO_NOME}*`,
       `Nome: ${p.nome}`,
-      p.cargo && `Cargo: ${p.cargo}`,
       `E-mail: ${p.email}`,
       `Telefone: ${mascaraTelefone(p.telefone)}`,
       `CNPJ: ${mascaraCnpj(p.cnpj)}`,
-      `Organização: ${p.organizacao}`,
-      (p.cidade || p.uf) && `Cidade/UF: ${[p.cidade, p.uf].filter(Boolean).join(' – ')}`,
+      `Nome fantasia: ${p.organizacao}`,
       p.segmento && `Segmento: ${SEGMENTOS[p.segmento]}`,
       p.fabricante && `Fabricante: ${p.fabricante}`,
       p.produtos.length && `Produto(s): ${p.produtos.join(', ')}`,
       p.quantidade && `Quantidade: ${p.quantidade}`,
-      p.mensagem && `${p.tipo === 'suporte' ? 'Problema' : 'Mensagem'}: ${p.mensagem}`,
+      p.mensagem && `Mensagem: ${p.mensagem}`,
     ];
     return linhas.filter(Boolean).join('\n');
   };
@@ -375,7 +335,6 @@ export function initFormulario() {
       autoPreenchido.clear();
       ultimaConsulta = '';
       renderProdutos();
-      aplicarTipo();
       $$('select', form).forEach((s) => s.dispatchEvent(new Event('change')));
     } catch {
       mostrarStatus('erro', blocoWhatsapp(payload,
@@ -388,11 +347,7 @@ export function initFormulario() {
 
   /* Pré-preenchimento vindo de links e do painel de produtos */
   document.addEventListener('tecnet:preencher-form', (e) => {
-    const { tipo, segmento, fabricante, produto, focar } = e.detail || {};
-    if (tipo && TIPOS[tipo]) {
-      const radio = $(`input[name="tipo"][value="${tipo}"]`, form);
-      if (radio) { radio.checked = true; aplicarTipo(); }
-    }
+    const { segmento, fabricante, produto, focar } = e.detail || {};
     if (segmento && SEGMENTOS[segmento]) {
       el('segmento').value = segmento;
       el('segmento').dispatchEvent(new Event('change'));
@@ -410,15 +365,4 @@ export function initFormulario() {
     el('fabricante').value = host.dataset.fabricante;
     el('fabricante').dispatchEvent(new Event('change'));
   }
-
-  aplicarTipo();
-}
-
-/** A Receita devolve o município em maiúsculas: "ABREU E LIMA" → "Abreu e Lima". */
-function titulo(texto) {
-  if (!texto) return '';
-  const minusculas = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
-  return String(texto).toLowerCase().split(' ')
-    .map((p, i) => (i > 0 && minusculas.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)))
-    .join(' ');
 }
