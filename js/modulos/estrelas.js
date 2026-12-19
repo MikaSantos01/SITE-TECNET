@@ -1,4 +1,4 @@
-/* Hero – fundo de estrelas (teste).
+/* Hero – fundo de estrelas (só no MODO ESCURO; o claro usa js/modulos/pontos.js).
    - estrelas pequenas piscando devagar, em 3 camadas de profundidade;
    - com o mouse: as camadas se deslocam de leve (parallax) e as estrelas perto
      do cursor brilham mais e se ligam por linhas finas, como uma constelação;
@@ -140,8 +140,9 @@ export function initEstrelas(card) {
     desenhar(t);
     raf = rodando ? requestAnimationFrame(loop) : 0;
   };
+  const temaEscuro = () => document.documentElement.dataset.theme === 'dark';
   const iniciar = () => {
-    if (reduzir || rodando || !visivel || document.hidden) return;
+    if (reduzir || rodando || !visivel || document.hidden || !temaEscuro()) return;
     rodando = true;
     raf = requestAnimationFrame(loop);
   };
@@ -150,7 +151,7 @@ export function initEstrelas(card) {
   lerCor();
   criar();
   agendarCadente(performance.now());
-  desenhar(performance.now());
+  if (temaEscuro()) desenhar(performance.now());
 
   if (ponteiroFino && !reduzir) {
     card.addEventListener('pointermove', (e) => {
@@ -164,10 +165,14 @@ export function initEstrelas(card) {
   let timerResize = 0;
   new ResizeObserver(() => {
     clearTimeout(timerResize);
-    timerResize = setTimeout(() => { criar(); desenhar(performance.now()); }, 150);
+    timerResize = setTimeout(() => { criar(); if (temaEscuro()) desenhar(performance.now()); }, 150);
   }).observe(card);
 
-  new MutationObserver(() => { lerCor(); if (!rodando) desenhar(performance.now()); })
+  new MutationObserver(() => {
+    lerCor();
+    if (temaEscuro()) { desenhar(performance.now()); iniciar(); }
+    else { parar(); ctx.clearRect(0, 0, w, h); }
+  })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; visivel ? iniciar() : parar(); }).observe(card);
