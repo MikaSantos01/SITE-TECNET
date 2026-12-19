@@ -810,7 +810,7 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 }
 .segment:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .segment img { width: 100%; aspect-ratio: 15 / 8; object-fit: cover; }
-.segment__body { position: relative; padding: 32px 22px 24px; }
+.segment__body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 22px 24px; }
 .segment__icon {
   position: absolute; top: -24px; left: 22px;
   display: grid; place-items: center; width: 48px; height: 48px;
@@ -819,6 +819,8 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .segment__icon svg { width: 24px; height: 24px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .segment__title { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
 .segment p { font-size: 0.94rem; color: var(--muted); }
+.segment__link { margin-top: auto; padding-top: 16px; display: inline-flex; gap: 8px; font-size: 0.92rem; font-weight: 600; color: var(--accent); transition: gap var(--t); }
+.segment__link:hover { gap: 14px; }
 
 /* ---------- 12. Como funciona ---------- */
 .steps { position: relative; display: grid; gap: 18px; }
