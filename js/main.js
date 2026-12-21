@@ -19,14 +19,17 @@ function initSelos() {
   const lista = $('#selos');
   if (!lista) return;
   const icone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
-  lista.innerHTML = SELOS.map((s) => `
-    <li class="partner">
+  lista.innerHTML = SELOS.map((s) => {
+    const conteudo = `
       ${s.logo
         ? `<img class="partner__logo" src="${esc(asset(s.logo))}" alt="${esc(s.fabricante)}" width="160" height="38" loading="lazy" decoding="async">`
         : `<span class="partner__name">${esc(s.fabricante)}</span>`}
       <span class="partner__badge">${icone}${esc(s.designacao)}</span>
-      <p class="partner__products">${esc(s.produtos)}</p>
-    </li>`).join('');
+      <p class="partner__products">${esc(s.produtos)}</p>`;
+    return s.link
+      ? `<li><a class="partner partner--link" href="${esc(asset(s.link))}">${conteudo}</a></li>`
+      : `<li class="partner">${conteudo}</li>`;
+  }).join('');
 }
 
 capturarUtms();
